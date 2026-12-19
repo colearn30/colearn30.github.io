@@ -100,6 +100,7 @@ function home(){const en=lang==='en';app.innerHTML=`
 <section class="trust"><div class="eyebrow">媒體與專欄・肯定</div>
 <div class="names"><span>中央社</span><span>今周刊</span><span>科技新報</span><span>HundrED</span><span class="aw">2025 程有威教育科技金獎</span><span class="aw">2025 教育創新 100</span></div>
 <div class="chips"><span>峨眉國中</span><span>坪林國小</span><span>永和國中</span><span>屏東忠孝國小</span><span>台北雙蓮國小</span><span>等 50+ 所機構</span></div>
+<p class="small" style="margin-top:14px"><b>核心贊助：聯發科志工社</b>（2026 年以前）</p>
 <p class="small"><a href="#about">看媒體與專欄原文 →</a></p></section>
 
 <section class="section"><h2>不同人生階段，都能寫</h2><div class="grid">
@@ -192,7 +193,7 @@ app.innerHTML=`<section class="section"><h2>👑 排行榜</h2><p class="lead">�
 ${rows.length?rows.map((r,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${esc(r.name)}</td><td>${r.p}</td><td>${r.n}</td><td>Lv${levelOf(r.p)[0]} ${levelOf(r.p)[1]}</td></tr>`).join(''):'<tr><td colspan="5">尚無新人資料，註冊寫第一篇就會上榜。</td></tr>'}</table></section>`}
 function about(){app.innerHTML=`<section class="section"><div class="eyebrow">認識樂寫</div>
 <h2>從偏鄉教室開始的公益寫作平台</h2>
-<p class="lead">樂寫公益學習網 CoLearn30 由吳孟霖與志工團隊推動，2018 年從新竹偏鄉校園的閱讀寫作課出發，2021 年上線成公益學習平台。核心信念很簡單：寫作不是天分，是有人陪、一步步累積出來的能力，所以學習核心免費，每篇文章都有真人指導者。</p>
+<p class="lead">樂寫公益學習網 CoLearn30 由吳孟霖與志工團隊推動，2018 年從新竹偏鄉校園的閱讀寫作課出發，2021 年上線成公益學習平台。2026 年以前，聯發科志工社為平台核心贊助，陪伴樂寫走進偏鄉、累積成今天的規模。核心信念很簡單：寫作不是天分，是有人陪、一步步累積出來的能力，所以學習核心免費，每篇文章都有真人指導者。</p>
 <img class="heroimg" src="assets/hundred-home-group.jpg" alt="樂寫志工團隊">
 <section class="stats" style="margin-top:18px"><div class="stat"><b>50+</b>合作機構</div><div class="stat"><b>2,700+</b>使用者</div><div class="stat"><b>近 400</b>志工</div><div class="stat"><b>100 本</b>閱讀文化基金會贈書</div></section>
 <p class="small">數字來源：HundrED 國際教育創新平台收錄頁；贈書每季依排行榜頒給累積者，學員 20 名、教練 5 名。</p></section>
