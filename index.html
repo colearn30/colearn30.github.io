@@ -128,7 +128,7 @@ function home(){const en=lang==='en';app.innerHTML=`
 </div></section>
 
 <section class="section"><div class="eyebrow">群組方案</div><h2>三種群組，一起累積</h2>
-<p class="lead">學校班級、企業團隊、退休長輩與家人——有人陪、有流程、有看得見的成果。以下價格為參考價，依需求報價。</p>
+<p class="lead">學校班級、企業團隊、退休長輩與家人——有人陪、有流程、有看得見的成果。</p><p class="notice"><b>公益與付費分界：</b>學生學習與學習歷程累積屬公益免費；成人企業讀書會與退休出書屬付費服務，費用私下討論。付費服務的收入，支持學生公益學習持續免費。</p>
 <div class="grid">${planCards()}</div></section>
 
 <section class="section"><h2>從這裡開始累積</h2><div class="grid six">
@@ -282,7 +282,7 @@ function senior(){toggleSenior(true);const d=seniorDrafts();
 app.innerHTML=`<section class="section"><div class="seniorHero"><div class="eyebrow">退休出書・長輩友善</div>
 <h2>不用學電腦，慢慢說，<br>我們陪您把人生故事做成書</h2>
 <p class="lead">不會打字沒關係。您可以說話、請家人幫忙，或預約電話訪談，我們一步一步陪您完成。</p>
-<p><a class="btn voiceBtn" href="#senior-voice">🎤 我用說的</a> <a class="btn" href="#senior-book">📞 預約電話訪談</a> <a class="btn ghost" href="#senior-family">👨‍👩‍👧 家人幫我</a></p>
+<p><button type="button" class="btn voiceBtn" onclick="document.getElementById('senior-voice').scrollIntoView({behavior:'smooth'})">🎤 我用說的</button> <button type="button" class="btn" onclick="document.getElementById('senior-book').scrollIntoView({behavior:'smooth'})">📞 預約電話訪談</button> <button type="button" class="btn ghost" onclick="document.getElementById('senior-family').scrollIntoView({behavior:'smooth'})">👨‍👩‍👧 家人幫我</button></p>
 <p class="notice">大字模式已開啟。所有按鈕都很大，不用註冊也能先留下故事和預約。</p></div></section>
 
 <section class="section"><h2>只要三步</h2><div class="bigSteps">
@@ -296,9 +296,9 @@ app.innerHTML=`<section class="section"><div class="seniorHero"><div class="eyeb
 <label>故事標題<input name="title" placeholder="例如：我小時候住在鄉下"></label>
 <label>故事內容<textarea id="storyText" name="text" required rows="8" placeholder="按下方按鈕用說的，或請家人幫忙打字"></textarea></label>
 <p><button type="button" class="btn voiceBtn" onclick="voiceInput('storyText','voiceStatus')">🎤 按我開始說話／停止</button></p>
-<p id="voiceStatus" role="status" class="notice">語音輸入需要 Chrome 等支援的瀏覽器與麥克風權限；不支援也沒關係，可用電話訪談。</p>
+<p id="voiceStatus" role="status" class="notice">重要：本站目前沒有雲端上傳。語音只會轉成文字顯示在這台裝置，不會自動傳給我們。留下故事後，請按下方「用 Email 傳給我們」或複製內容傳 LINE，我們收到才算完成。語音需要 Chrome 與麥克風權限；不支援可用電話訪談。</p>
 <label>聯絡電話或 LINE（方便我們回覆）<input name="contact" placeholder="家人電話也可以"></label>
-<button class="btn">💾 先保存在這台裝置</button><p id="storyMsg" role="status"></p></form>
+<button class="btn">💾 先保存在這台裝置</button> <button type="button" class="btn alt" id="sendStory">✉️ 用 Email 傳給我們</button> <button type="button" class="btn ghost" id="copyStory">📋 複製故事傳 LINE</button><p id="storyMsg" role="status"></p></form>
 <p class="small">已保存 ${d.stories.length} 則故事（只在此裝置，雲端同步即將推出；重要故事請家人協助備份或寄給我們）。</p></div></section>
 
 <section class="section" id="senior-family"><div class="card"><h2>👨‍👩‍👧 家人代寫／代操作</h2>
@@ -307,7 +307,7 @@ app.innerHTML=`<section class="section"><div class="seniorHero"><div class="eyeb
 
 <section class="section"><h2>📞 電話／LINE 聯絡我們</h2><div class="contactGrid">
 <a class="card" href="https://line.me/R/ti/p/@765ekqvw" target="_blank" rel="noopener"><h3>💬 LINE 官方帳號</h3><p>瘋城×樂寫｜公益行動平臺<br><b>@765ekqvw</b></p><p>點這裡加入，傳訊息或照片給我們。</p></a>
-<div class="card"><h3>📞 電話訪談</h3><p>不用自己打來，先填下方預約表，我們依約定時間打給您或家人。</p><a class="btn" href="#senior-book">預約我們打給您</a></div>
+<div class="card"><h3>📞 電話訪談</h3><p>不用自己打來，先填下方預約表，我們依約定時間打給您或家人。</p><button type="button" class="btn" onclick="document.getElementById('senior-book').scrollIntoView({behavior:'smooth'})">預約我們打給您</button></div>
 <a class="card" href="mailto:rick.wind30@gmail.com?subject=${encodeURIComponent('退休出書諮詢')}"><h3>✉️ Email</h3><p>rick.wind30@gmail.com</p><p>家人可協助寄送故事或照片。</p></a>
 </div></section>
 
@@ -319,34 +319,38 @@ app.innerHTML=`<section class="section"><div class="seniorHero"><div class="eyeb
 <li>我們協助打字整理，再寄回或傳給家人確認內容。</li></ol></div></section>
 
 <section class="section" id="senior-book"><div class="card"><h2>📅 故事訪談預約</h2>
-<p class="lead">填好後先保存在此裝置，並可用 LINE 或 Email 把預約內容傳給我們，我們確認後回覆。</p>
+<p class="lead">本站沒有雲端上傳：填好只是保存在此裝置。請按「用 Email 傳給我們」，或複製內容傳 LINE @765ekqvw，我們收到並回覆確認後，才算完成預約。</p>
 <form id="bookForm"><label>長輩姓名<input name="name" required></label>
 <label>聯絡人（本人或家人）<input name="contactName" required placeholder="例如：女兒小美"></label>
 <label>電話<input name="phone" required inputmode="tel" placeholder="方便接電話的號碼"></label>
 <label>希望訪談方式<select name="method"><option>電話訪談</option><option>LINE 通話</option><option>家人陪同視訊</option><option>先寄紙本再電話確認</option></select></label>
 <label>方便時間<input name="time" required placeholder="例如：週二下午 2–4 點"></label>
 <label>想寫的主題<textarea name="topic" rows="4" placeholder="例如：童年、從軍、工作、家庭、家鄉變化"></textarea></label>
-<button class="btn">💾 保存預約</button> <button type="button" class="btn alt" id="sendBook">✉️ 用 Email 傳給我們</button>
+<button class="btn">💾 保存預約</button> <button type="button" class="btn alt" id="sendBook">✉️ 用 Email 傳給我們</button> <button type="button" class="btn ghost" id="copyBook">📋 複製預約傳 LINE</button>
 <p id="bookMsg" role="status"></p></form>
 <p class="small">已保存 ${d.bookings.length} 筆預約（只在此裝置；傳送給我們後才算完成預約）。</p></div></section>
 
 <section class="section"><h2>📕 出書流程</h2><div class="flow">
-${[['先聊聊','電話或 LINE 了解想寫的故事、給誰看、希望幾本。'],['訪談整理','分次訪談或家人代寫，整理成一篇篇故事，您確認內容。'],['編輯排版','補照片、修文字、排版成書稿，先看樣張確認。'],['確認費用','依頁數、本數、印刷方式報價，確認後才製作，不先收不明費用。'],['印刷交付','印好寄送到家，家人一起翻開您的人生故事。']].map((x,i)=>`<div class="flowStep"><div class="dot">${i+1}</div><div class="body"><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`).join('')}
-</div><p class="notice">費用依編輯、頁數與印刷本數而定，訪談後提供估價，確認才進行。先留下故事或預約，不代表一定要出書。</p></section>`;
+${[['先聊聊','電話或 LINE 了解想寫的故事、給誰看、希望幾本。'],['訪談整理','分次訪談或家人代寫，整理成一篇篇故事，您確認內容。'],['編輯排版','補照片、修文字、排版成書稿，先看樣張確認。'],['確認費用','費用私下討論，依頁數、本數與印刷方式說明，確認後才製作。'],['印刷交付','印好寄送到家，家人一起翻開您的人生故事。']].map((x,i)=>`<div class="flowStep"><div class="dot">${i+1}</div><div class="body"><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`).join('')}
+</div><p class="notice">費用私下討論，依編輯、頁數與印刷本數說明，確認才進行。先留下故事或預約，不代表一定要出書。</p></section>`;
 $('#storyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),dd=seniorDrafts();dd.stories.push({name:f.get('name'),title:f.get('title')||'未命名故事',text:f.get('text'),contact:f.get('contact'),date:new Date().toISOString()});if(saveSenior(dd))$('#storyMsg').innerHTML='<span class="notice ok" style="display:block">故事已保存在這台裝置。請家人協助備份，或用 LINE／Email 傳給我們。</span>'};
 const bookText=()=>{const f=new FormData($('#bookForm'));return `退休出書訪談預約\n長輩姓名：${f.get('name')}\n聯絡人：${f.get('contactName')}\n電話：${f.get('phone')}\n方式：${f.get('method')}\n方便時間：${f.get('time')}\n主題：${f.get('topic')}`};
 $('#bookForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),dd=seniorDrafts();dd.bookings.push(Object.fromEntries(f.entries()));if(saveSenior(dd))$('#bookMsg').innerHTML='<span class="notice ok" style="display:block">預約已保存在這台裝置。請再按「用 Email 傳給我們」或用 LINE 傳送，才算完成預約。</span>'};
-$('#sendBook').onclick=()=>{if(!$('#bookForm').reportValidity())return;location.href='mailto:rick.wind30@gmail.com?subject='+encodeURIComponent('退休出書訪談預約')+'&body='+encodeURIComponent(bookText())}}
-
+$('#sendBook').onclick=()=>{if(!$('#bookForm').reportValidity())return;location.href='mailto:rick.wind30@gmail.com?subject='+encodeURIComponent('退休出書訪談預約')+'&body='+encodeURIComponent(bookText())};
+$('#copyBook').onclick=async()=>{if(!$('#bookForm').reportValidity())return;try{await navigator.clipboard.writeText(bookText())}catch(e){const t=document.createElement('textarea');t.value=bookText();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()};$('#bookMsg').innerHTML='<span class="notice ok" style="display:block">已複製。請打開 LINE @765ekqvw 貼上傳送，我們回覆確認後才算完成預約。</span>'};
+const storyText=()=>{const f=new FormData($('#storyForm'));return `退休出書故事\n名字：${f.get('name')}\n標題：${f.get('title')}\n聯絡：${f.get('contact')}\n內容：\n${f.get('text')}`};
+$('#sendStory').onclick=()=>{if(!$('#storyForm').reportValidity())return;location.href='mailto:rick.wind30@gmail.com?subject='+encodeURIComponent('退休出書故事')+'&body='+encodeURIComponent(storyText())};
+$('#copyStory').onclick=async()=>{if(!$('#storyForm').reportValidity())return;try{await navigator.clipboard.writeText(storyText())}catch(e){const t=document.createElement('textarea');t.value=storyText();document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()};$('#storyMsg').innerHTML='<span class="notice ok" style="display:block">已複製。請打開 LINE @765ekqvw 貼上傳送，我們收到才算完成。</span>'};
+}
 const plansData=[
-{id:'plan-student',tag:'學生・學校／班級／社團',title:'學生歷程包',desc:'把閱讀反思累積成學習歷程檔案可用素材與個人作品集，期末不用從零回想。',price:'NT$6,000/學期起'},
-{id:'plan-enterprise',tag:'企業・團隊',title:'企業讀書會',desc:'用讀書會寫作提升員工參與，累積公開專欄素材，留下 ESG 與人才培育紀錄。',price:'NT$12萬/企業/年起'},
-{id:'plan-retire',tag:'退休・長輩與家人',title:'退休出書',desc:'訪談整理人生故事，編輯成書留給家人；大字、少步驟，家人可代操作。',price:'NT$8萬/本起'}];
-function planCards(){return plansData.map((x,i)=>`<div class="card stage ${i===1?'g':i===2?'n':''}"><span class="tag">${x.tag}</span><h3>${x.title}</h3><p>${x.desc}</p><p class="planPrice">${x.price}</p><p class="small">參考價，依需求報價</p><a href="#${x.id}"><b>看${x.title}方案 →</b></a></div>`).join('')}
-function planCTA(subject){return `<section class="section"><div class="card"><h2>先聊聊你的需求</h2><p class="lead">告訴我們人數、目標與希望的時間，我們先了解需求，再依需求報價並說明進行方式，確認後才開始。</p><div class="ctaRow"><a class="btn" href="https://line.me/R/ti/p/@765ekqvw" target="_blank" rel="noopener">LINE 官方帳號 @765ekqvw 諮詢</a><a class="btn ghost" href="mailto:rick.wind30@gmail.com?subject=${encodeURIComponent(subject)}">Email：rick.wind30@gmail.com</a></div><p class="small">LINE：瘋城×樂寫｜公益行動平臺（@765ekqvw）。也可由家人、老師或企業窗口代為聯絡。</p></div></section>`}
+{id:'plan-student',tag:'公益免費・學生',title:'學生歷程包',desc:'把閱讀反思累積成學習歷程檔案可用素材與個人作品集，期末不用從零回想。'},
+{id:'plan-enterprise',tag:'付費服務・企業',title:'企業讀書會',desc:'用讀書會寫作提升員工參與，累積公開專欄素材，留下 ESG 與人才培育紀錄。'},
+{id:'plan-retire',tag:'付費服務・退休',title:'退休出書',desc:'訪談整理人生故事，編輯成書留給家人；大字、少步驟，家人可代操作。'}];
+function planCards(){return plansData.map((x,i)=>`<div class="card stage ${i===1?'g':i===2?'n':''}"><span class="tag">${x.tag}</span><h3>${x.title}</h3><p>${x.desc}</p><p class="small">${x.id==='plan-student'?'公益免費，學生學習不收費':'付費服務，費用私下討論，支持學生公益'}</p><a href="#${x.id}"><b>看${x.title}方案 →</b></a></div>`).join('')}
+function planCTA(subject){return `<section class="section"><div class="card"><h2>先聊聊你的需求</h2><p class="lead">告訴我們人數、目標與希望的時間，我們先了解需求，再說明進行方式與費用，確認後才開始。</p><div class="ctaRow"><a class="btn" href="https://line.me/R/ti/p/@765ekqvw" target="_blank" rel="noopener">LINE 官方帳號 @765ekqvw 諮詢</a><a class="btn ghost" href="mailto:rick.wind30@gmail.com?subject=${encodeURIComponent(subject)}">Email：rick.wind30@gmail.com</a></div><p class="small">LINE：瘋城×樂寫｜公益行動平臺（@765ekqvw）。也可由家人、老師或企業窗口代為聯絡。</p></div></section>`}
 function plansPage(){app.innerHTML=`<section class="section"><div class="eyebrow">群組方案</div>
 <h2>三種群組，一起累積成看得見的成果</h2>
-<p class="lead">樂寫核心學習免費；群組方案提供陪伴、回饋、整理與成果製作。價格皆為參考價，依人數、篇數、場次與製作深度依需求報價。</p>
+<p class="lead">先分清楚：學生公益免費，成人企業與退休出書是付費服務。</p><p class="notice"><b>公益與付費分界：</b>學生學習與學習歷程累積屬公益免費；成人企業讀書會與退休出書屬付費服務，費用私下討論。付費服務的收入，支持學生公益學習持續免費。</p>
 <div class="grid">${planCards()}</div>
 <p class="notice" style="margin-top:18px">誠實說明：我們陪你累積與整理，但不保證刊登、出版或升學結果；成果取決於投入、作品品質與各校／媒體／出版社的審核。</p></section>
 ${planCTA('樂寫群組方案諮詢')}`}
@@ -356,7 +360,6 @@ lead:'一學期有節奏地選題、寫作、收到指導者回饋，再把歷�
 outcomes:[['學習歷程檔案可用','每篇反思留下動機、過程、判斷與證據，整理成可再依各校格式挑選改寫的歷程素材。'],['個人作品集','書評與主題文章一篇篇累積，形成看得見成長的作品集與作者分頁素材。'],['自己的判斷','練習主張、證據與連結，不只摘要書本內容，寫出屬於自己的觀點。']],
 steps:[['選題寫作','依興趣與課程選書選題，用分解步驟完成第一稿。'],['指導者回饋','指導者針對判斷、證據與表達給回饋，學生修改再累積。'],['整理歷程','學期末整理篇目、反思與成長軌跡，挑出歷程檔案與作品集素材。']],
 fit:'適合國中、高中、大學生，以及學校、班級、社團或學習小組。未成年學生公開作品前，需家長／學校同意。',
-price:'NT$6,000/學期起',priceNote:'參考價，依需求報價：依學生人數、篇數、指導者回饋次數與歷程整理深度調整。',
 honest:'誠實說明：我們提供寫作陪伴、回饋與整理協助，不保證升學、申請或刊登結果，也不代寫；各校學習歷程格式與審查標準不同，學生仍需依學校規定自行挑選與改寫。',
 extra:'<p><a class="btn ghost" href="#write">先免費選題寫第一篇 →</a></p>'},
 enterprise:{tag:'群組方案・企業・團隊',title:'企業讀書會',subject:'企業讀書會諮詢',
@@ -364,7 +367,6 @@ lead:'把讀書會從「讀過」變成「寫得出來、看得見」：員工�
 outcomes:[['員工參與率看得見','參與人數、完成篇數與參與率整理成紀錄，讓推動成效有依據追蹤。'],['公開專欄素材','經作者與企業同意的文章，可整理成公開專欄素材，展現團隊觀點。'],['ESG 與人才培育紀錄','閱讀、寫作與終身學習的推動過程，留下可供 ESG 與人才培育敘事使用的紀錄素材。']],
 steps:[['試點','先用一個部門或小組試點，確認書單、節奏與參與方式。'],['讀書會寫作','共讀後每人寫下判斷與工作連結，不只心得摘要。'],['教練回饋','教練回饋觀點與表達，協助修改成可分享的文章。'],['成果報告','彙整參與率、篇數、精選文章與下一步建議，交付成果報告。']],
 fit:'適合想推動閱讀文化、領導力表達或跨部門交流的企業與團隊；可從試點開始，再擴大到全公司。',
-price:'NT$12萬/企業/年起',priceNote:'參考價，依需求報價：依參與人數、場次、教練回饋篇數、專欄整理與成果報告深度調整。',
 honest:'誠實說明：我們提供流程、教練回饋與成果整理，不保證特定員工參與率、媒體刊登或 ESG 評級／查證結果；公開專欄需作者與企業同意並經審核。',
 extra:'<p><a class="btn ghost" href="#about">先認識樂寫的實績與媒體專欄 →</a></p>'},
 retire:{tag:'群組方案・退休・長輩與家人',title:'退休出書',subject:'退休出書方案諮詢',
@@ -372,14 +374,13 @@ lead:'不用學電腦，也不用寫得漂亮。慢慢說，我們陪長輩把�
 outcomes:[['人生故事成書','童年、工作、家庭與家鄉的回憶，整理成一本留給家人的故事書。'],['家人一起參與','家人可陪訪、代操作、整理照片，讓成書過程也成為全家的回憶。'],['長輩友善','大字、少步驟：用說的、電話訪談或紙本手稿都可以，不必先學打字。']],
 steps:[['訪談','電話、LINE 或家人陪同訪談，一次聊一個回憶，長輩友善、少步驟。'],['整理','訪談員或家人協助整理成文，長輩只要確認「這樣寫對不對」；家人代操作也可以。'],['編輯','補照片、修文字、排版成書稿，先看樣張再確認。'],['出版','依確認的頁數與本數印刷交付，把人生故事成書留給家人。']],
 fit:'適合退休長輩與想為父母、祖父母留紀錄的家人。可開啟本站「長輩大字模式」，或直接從長輩友善入口用語音、預約電話訪談、紙本寄送開始。',
-price:'NT$8萬/本起',priceNote:'參考價，依需求報價：依訪談次數、整理與編輯深度、頁數、照片數量與印刷本數調整，確認估價後才製作。',
-honest:'誠實說明：此方案是陪伴整理與紀念成書，不保證商業出版、出版社刊登或銷售結果；出版形式與費用會在訪談後依需求說明，確認後才進行。',
+honest:'誠實說明：此方案是陪伴整理與紀念成書，不保證商業出版、出版社刊登或銷售結果；出版形式與費用會在訪談後私下說明，確認後才進行。',
 extra:'<p><a class="btn" href="#senior">退休出書・長輩友善入口（大字・語音・預約）→</a></p>'}
 }[key];if(!P)return notFound();
 app.innerHTML=`<section class="section"><div class="eyebrow">${P.tag}</div><h2>${P.title}</h2><p class="lead">${P.lead}</p>${P.extra}
 <h2>你會得到的成果</h2><div class="grid">${P.outcomes.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></section>
 <section class="section"><h2>進行流程</h2><div class="planSteps">${P.steps.map((x,i)=>`<div class="card planStep"><div class="num">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></section>
-<section class="section"><div class="grid2"><div class="card"><span class="tag">價格</span><p class="planPrice">${P.price}</p><p>${P.priceNote}</p></div>
+<section class="section"><div class="grid2"><div class="card"><span class="tag">${key==='student'?'公益免費':'付費服務'}</span><p>${key==='student'?'學生學習與歷程累積屬公益免費，不向學生收費。':'成人企業與退休出書屬付費服務，不公開標價，費用私下討論；付費支持學生公益學習。'}</p><p>先了解需求，再說明進行方式，確認後才開始。</p></div>
 <div class="card"><span class="tag">適合誰</span><p>${P.fit}</p></div></div>
 <p class="notice" style="margin-top:18px">${P.honest}</p>
 <p><a href="#plans"><b>← 看全部群組方案</b></a></p></section>
