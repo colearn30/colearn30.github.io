@@ -23,6 +23,20 @@ form{display:grid;gap:12px}label{font-weight:800}input,select,textarea{width:100
 table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}th,td{padding:13px;border-bottom:1px solid var(--line);text-align:left}
 .master{display:flex;gap:16px;align-items:flex-start}.master img{width:112px;height:112px;border-radius:50%;object-fit:cover}.small{color:var(--muted);font-size:14px}
 footer{padding:36px 0 50px;color:var(--muted)}@media(max-width:800px){.hero,.grid,.grid2,.levels{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{border-radius:22px;align-items:flex-start;flex-wrap:wrap}.cta{margin-left:0}.master{flex-direction:column}}
+
+.hero h1 .o{color:var(--orange)}.leya{width:100%;max-width:420px;display:block;margin:auto;filter:drop-shadow(0 18px 24px #5b3b1d22)}
+details.what{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0;max-width:520px}
+.formula b{align-self:center}.formula .hl{background:#f6cf8f}.formula .res{background:var(--orange);color:#fff;border-color:var(--orange)}
+.goal{background:#1d4356;color:#fff;border-radius:26px;padding:28px}.goal .eyebrow{color:#f6cf8f}.goal h2{color:#fff}
+.goalgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:18px 0}.goalcard{border:1px solid #ffffff55;border-radius:16px;padding:16px}.goalcard.hot{background:var(--orange);border-color:var(--orange)}
+.statw{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}.statw b{font-size:36px;color:var(--orange);display:block}.statw .ic{font-size:26px}
+.trust{background:#fff;border-block:1px solid var(--line);padding:26px 10px;text-align:center;border-radius:20px}
+.trust .names{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;font-weight:900;font-size:19px;margin:10px 0}
+.trust .names .aw{color:var(--orange);font-size:16px}.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.chips span{background:#fbe8d8;border-radius:999px;padding:4px 12px;font-size:14px}
+.stage{border-top:6px solid var(--orange)}.stage.g{border-top-color:#3f6b4f}.stage.n{border-top-color:var(--navy)}
+.six .ic{font-size:28px}.ladder{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.ladder p{margin:10px 0}.lv{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;margin-right:10px}
+@media(max-width:800px){.goalgrid{grid-template-columns:1fr}}
 </style></head><body>
 <header><a class="logo" href="#home"><img src="assets/lexie-logo-icon.png" alt="">樂寫公益學習網 </a>
 <nav id="nav"></nav><button id="langBtn" style="border:0;background:none;font-weight:800">EN</button></header>
@@ -58,27 +72,71 @@ $('#nav').innerHTML=`<a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a><
 function logout(){localStorage.removeItem('lexie_beta_session');location.hash='home';render()}
 $('#langBtn').onclick=()=>{lang=lang==='zh'?'en':'zh';localStorage.setItem('lexie_beta_lang',lang);render()};
 function home(){const en=lang==='en';app.innerHTML=`
-<section class="hero"><div><div class="eyebrow">樂寫公益學習網・公益學習核心免費</div>
-<h1>${en?'Build your judgment. Let your voice carry.':'AI 時代，練出自己的判斷，讓表達更有力量'}</h1>
-<p class="lead">${en?'Every piece is assigned a human coach who reads and replies. Your work accumulates into an author page of your own.':'別的平台給你發表的地方，樂寫給你一條有人陪、走得完的作者之路。每篇文章都派一位真人指導者陪你修改，作品一篇篇累積成你自己的作者分頁。'}</p>
-<div class="formula"><span>閱讀</span><span>＋ 筆記・思考</span><span>＝ 寫作表達</span></div>
-<a class="btn" href="#auth">免費開始・一分鐘註冊</a> <a class="btn ghost" href="#journey">看學習藍圖</a>
+<section class="hero"><div><div class="eyebrow">樂寫公益學習網</div>
+<h1>${en?'Build <span class="o">your judgment</span>. Let your voice carry.':'AI 時代，練出<span class="o">自己的</span><br><span class="o">判斷</span>，<br>讓表達更有力量'}</h1>
+<p class="lead">有讀有寫，累積成作者。選一本書、挑一個題目，每篇有真人指導者陪改。</p>
+<details class="what"><summary><b>樂寫公益學習網是什麼？</b></summary><p class="small">公益學習平台：核心學習免費，每篇文章自動派一位真人指導者，作品累積成你的作者分頁，進階可上公開書牆、投稿專欄、甚至出書。</p></details>
+<div class="formula"><span>閱讀</span><b>+</b><span class="hl">筆記+思考</span><b>=</b><span class="res">寫作表達</span></div>
+<a class="btn" href="#auth">開始學習</a> <a class="btn ghost" href="#wall">先看公開書牆</a>
 <p class="small">個人累積保存在此裝置，雲端同步即將推出。</p></div>
-<img class="heroimg" src="assets/hundred-home-group.jpg" alt="樂寫志工團隊"></section>
-<section class="section"><div class="eyebrow">怎麼開始</div><h2>三步，寫下你的第一篇</h2>
-<p class="lead">不用先想好題目，也不用面對空白頁。系統依你的身分推薦題目和引導步驟，你只要跟著寫。</p>
-<div class="grid">${[['1 選題','書評、生活、旅行、觀點、故事、地方紀錄，依學生、成人、退休人士推薦適合的題目。'],['2 跟著引導寫','每題拆成小步：先寫判斷，再補證據與故事，最後連回自己的生活。'],['3 指導者陪改','送出後自動派一位真人指導者，先讀全文再給評語；退回修改時原文與意見並排對照。']].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
-<p><a class="btn" href="#write">選題開始寫 →</a></p></section>
-<section class="section"><h2>不同人生階段，都能找到寫作的理由</h2>
-<p class="lead">同一個平台，三種入口。學生留下學習歷程，成人累積專業觀點，退休人士寫下人生故事，最後都走向同一個身分：作者。</p>
-<div class="grid">${[['學生','留下學習與成長','作文與學習歷程不再交完就消失，每篇都有指導者回饋，累積成看得見的成長紀錄。'],['成人','分享專業與觀點','把工作經驗寫成有判斷的文章，累積個人品牌，進階可投稿專欄、上 Podcast。'],['退休人士','寫下人生與經驗','回憶錄與人生故事有人陪你整理，寫得好還能集結出書，留給家人。']].map(x=>`<div class="card"><span class="tag">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p><a href="#write">選題開始 →</a></div>`).join('')}</div></section>
-<section class="section"><div class="eyebrow">終極目標</div><h2>成為有自己判斷、能公開發表、並能指導他人的作者</h2>
-<p class="lead">獎勵不是寫完就領，而是累積後解鎖的權利：先寫出判斷，再被看見發表，最後指導他人。完整門檻與每階解鎖在學習藍圖。</p>
-<div class="grid">${[['✍️ 寫出判斷','Lv1–3・真人指導者陪你改，累積公開書牆與贈書資格。'],['📣 被看見發表','Lv4–5・公開作者分頁、專欄投稿、Podcast 邀請、出書優先審。'],['🤝 指導他人傳承','Lv6・成為教練陪別人累積，頂點是首席教練與出書。']].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
-<p><a class="btn ghost" href="#journey">看完整學習藍圖 →</a></p></section>
-<section class="section"><h2>公開書牆精選</h2><p class="lead">歷年範本先讓你看見寫法；你的作品累積到 Lv2 後，也能公開上牆被讀者看見。</p>
+<div><img class="leya" src="assets/leya.png" alt="樂芽"><p class="small" style="text-align:center">樂芽陪你一起讀，一起想</p></div></section>
+
+<section class="goal"><div class="eyebrow">終極目標</div>
+<h2>成為有自己判斷、能公開發表、並能指導他人的作者</h2>
+<div class="goalgrid">
+<div class="goalcard hot"><small>Lv1–3</small><h3>✍️ 寫出判斷</h3><p>選書・陪改・作者分頁</p></div>
+<div class="goalcard"><small>Lv4–5</small><h3>📣 被看見發表</h3><p>專欄・Podcast・出書優先審</p></div>
+<div class="goalcard"><small>Lv6・教練階梯</small><h3>🤝 指導他人傳承</h3><p>陪下一個人寫</p></div></div>
+<a class="btn" href="#journey">看完整學習軌跡（路徑圖）</a></section>
+
+<section class="section"><div class="stats">
+<div class="statw"><span class="ic">🏫</span><b>50+ 所</b>合作機構</div>
+<div class="statw"><span class="ic">📚</span><b>2,700+</b>活躍使用者</div>
+<div class="statw"><span class="ic">🤝</span><b>近 400 位</b>志工投入陪伴</div>
+<div class="statw"><span class="ic">🎁</span><b>100 本書</b>閱讀文化基金會贊助・每季贈書</div>
+</div></section>
+
+<section class="trust"><div class="eyebrow">媒體與專欄・肯定</div>
+<div class="names"><span>中央社</span><span>今周刊</span><span>科技新報</span><span>HundrED</span><span class="aw">2025 程有威教育科技金獎</span><span class="aw">2025 教育創新 100</span></div>
+<div class="chips"><span>峨眉國中</span><span>坪林國小</span><span>永和國中</span><span>屏東忠孝國小</span><span>台北雙蓮國小</span><span>等 50+ 所機構</span></div>
+<p class="small"><a href="#about">看媒體與專欄原文 →</a></p></section>
+
+<section class="section"><h2>不同人生階段，都能寫</h2><div class="grid">
+<div class="card stage"><span class="tag">學生</span><h3>留下學習與成長</h3><p>作文・學習歷程</p><a href="#write"><b>從書評題目開始 →</b></a></div>
+<div class="card stage g"><span class="tag">成人</span><h3>分享專業與觀點</h3><p>個人品牌・想法分享</p><a href="#write"><b>從觀點題目開始 →</b></a></div>
+<div class="card stage n"><span class="tag">退休人士</span><h3>寫下人生與經驗</h3><p>回憶錄・人生故事</p><a href="#write"><b>從故事題目開始 →</b></a></div>
+</div></section>
+
+<section class="section"><h2>從這裡開始累積</h2><div class="grid six">
+${[['🌱','每日一小步','每天一小步，不斷線','#journey'],['🗂️','題目庫','六大分類・附技巧拆解','#write'],['🎒','任務包','領任務・寫作・積分','#write'],['📖','文章總表','每一篇都在這裡','#me'],['📕','出書投稿','Lv4 與資深教練優先審','#journey'],['👑','排行榜','每季贈書','#rank']].map(x=>`<a class="card" href="${x[3]}"><span class="ic">${x[0]}</span><h3>${x[1]}</h3><p class="small">${x[2]}</p></a>`).join('')}
+</div></section>
+
+<section class="section"><h2>把累積做成階梯</h2>
+<p class="lead">AI 時代下，最難的不是開始，而是持續累積——這裡把累積做成階梯。</p>
+<div class="ladder">
+<p><span class="lv">Lv1 新芽學員</span>註冊開始・每篇真人陪改</p>
+<p><span class="lv">Lv2 累積者</span>300 分・上公開書牆</p>
+<p><span class="lv">Lv3 書評作者</span>1,500 分＋10 篇・作者分頁公開・贈書資格</p>
+<p><span class="lv">Lv4 專欄作者</span>4,000 分＋25 篇・專欄・Podcast・出書優先審</p>
+<p><span class="lv">Lv5–6 教練</span>陪下一個人寫</p>
+<p><a class="btn" href="#journey">看完整學習軌跡</a> <a class="btn ghost" href="#journey">看完整階梯與獎勵機制</a></p></div></section>
+
+<section class="section"><h2>別的平台給你發表的地方，樂寫給你一條有人陪、走得完的作者之路</h2>
+<p class="lead">有人陪改・看得見進度・累積不遺失。</p>
+<details class="what" style="max-width:none"><summary><b>與一般寫作平台的差別</b></summary><p class="small">每篇真人指導者、完整學習軌跡與階梯、舊文章保留累積、公益偏鄉實績、作者身分出口（專欄／Podcast／出書）。</p></details>
+<p><a class="btn" href="#journey">看完整學習軌跡</a> <a class="btn ghost" href="#write">開始第一篇</a></p></section>
+
+<section class="section"><h2>書牆精選・大家一起寫</h2>
+<p class="lead">真實書評與文章。Lv2 起可選擇公開上牆。</p>
 <div class="grid">${samples.map(s=>`<a class="card" href="${s.url}" target="_blank" rel="noopener"><span class="tag">${s.cat}</span><h3>${s.title}</h3><p>${s.text}</p><p class="small">${s.author}</p><b>閱讀全文 →</b></a>`).join('')}</div>
-<p><a class="btn ghost" href="#wall">逛公開書牆 →</a> <a class="btn ghost" href="#about">認識樂寫的故事與實績 →</a></p></section>`}
+<p><a class="btn ghost" href="#wall">逛公開書牆 →</a></p></section>
+
+<section class="section"><h2>想多認識一點？</h2><div class="grid">
+<a class="card" href="#about"><span style="font-size:28px">🧭</span><h3>認識樂寫</h3><p class="small">故事・實績・名人講師・媒體專欄</p></a>
+<a class="card" href="#journey"><span style="font-size:28px">🎁</span><h3>獎勵機制</h3><p class="small">階梯・積分・贈書資格</p></a>
+<a class="card" href="#about"><span style="font-size:28px">❓</span><h3>常見問題</h3><p class="small">參加・回饋・領書</p></a>
+</div></section>`}
+
 function mediaCards(){return [
 ['中央社','報導・2023','服務 20+ 所學校、逾千名學生，出版第 4 本學童作品集','https://www.cna.com.tw/news/afe/202307170030.aspx'],
 ['科技新報','報導・2023','AI 取代不了學習歷程，學童作品成冊出書','https://technews.tw/2023/07/17/ai-cannot-replace-the-learning-process-it-is-an-important-ability-for-future-human-beings/'],
