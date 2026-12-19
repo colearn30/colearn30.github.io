@@ -9,9 +9,9 @@ header{position:sticky;top:10px;z-index:5;margin:10px auto;max-width:1120px;back
 .logo{display:flex;align-items:center;gap:8px;font-weight:900;text-decoration:none;white-space:nowrap}.logo img{width:34px;height:34px;object-fit:contain}
 nav{display:flex;gap:4px;align-items:center;overflow:auto;white-space:nowrap}nav a,nav button{border:0;background:none;text-decoration:none;padding:7px 9px;border-radius:999px;font-size:14px}nav a:hover,nav button:hover{background:#f3e7d6}
 .cta{margin-left:auto;background:var(--orange);color:#fff!important;font-weight:800;padding:9px 16px!important}
-.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center;padding:54px 0 34px}.eyebrow{color:var(--orange);font-weight:900;letter-spacing:.08em}
-h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(30px,4.8vw,60px);line-height:1.15;margin:10px 0;text-wrap:balance}h2{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(28px,4vw,42px);line-height:1.25;margin:8px 0;text-wrap:balance}h3{margin:6px 0}
-.hline{display:block;white-space:nowrap}.nb{white-space:nowrap}
+.hero{display:grid;grid-template-columns:minmax(560px,1.2fr) minmax(260px,.8fr);gap:34px;align-items:center;padding:54px 0 34px}.hero>div:first-child{min-width:min(560px,100%)}.eyebrow{color:var(--orange);font-weight:900;letter-spacing:.08em}
+h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(30px,3.6vw,54px);line-height:1.18;margin:10px 0}h2{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(28px,4vw,42px);line-height:1.25;margin:8px 0;text-wrap:balance}h3{margin:6px 0}
+.hline{display:block;white-space:nowrap;word-break:keep-all;overflow-wrap:normal}.nb{white-space:nowrap}
 .lead{font-size:19px;color:var(--muted);text-wrap:balance}.formula{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.formula span{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:800}
 .btn{display:inline-block;border:0;border-radius:999px;background:var(--orange);color:white;text-decoration:none;font-weight:900;padding:12px 20px}.btn.alt{background:var(--navy)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
 .heroimg{width:100%;border-radius:28px;box-shadow:0 20px 50px #5b3b1d25}.section{padding:38px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -37,7 +37,7 @@ details.what{background:#fff;border:1px solid var(--line);border-radius:14px;pad
 .stage{border-top:6px solid var(--orange)}.stage.g{border-top-color:#3f6b4f}.stage.n{border-top-color:var(--navy)}
 .six .ic{font-size:28px}.ladder{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
 .ladder p{margin:10px 0;text-wrap:balance}.lv{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;margin-right:10px}
-@media(max-width:800px){header{padding:10px 12px}.logo{flex:1}nav{order:3;flex:1 1 100%;flex-wrap:wrap;white-space:normal;justify-content:center;overflow:visible}nav a,nav button{padding:6px 8px}.goalgrid{grid-template-columns:1fr}.hero{padding-top:34px;gap:20px}h1{font-size:clamp(27px,9vw,44px)}.leya{max-width:300px}.statw{padding:16px 8px;font-size:14px}.statw b{font-size:29px}.lead{font-size:17px}}
+@media(max-width:800px){header{padding:10px 12px}.logo{flex:1}nav{order:3;flex:1 1 100%;flex-wrap:wrap;white-space:normal;justify-content:center;overflow:visible}nav a,nav button{padding:6px 8px}.goalgrid{grid-template-columns:1fr}.hero{padding-top:34px;gap:20px}h1{font-size:clamp(26px,8.2vw,40px)}.hero{grid-template-columns:1fr}.hero>div:first-child{min-width:0}.leya{max-width:300px}.statw{padding:16px 8px;font-size:14px}.statw b{font-size:29px}.lead{font-size:17px}}
 </style></head><body>
 <header><a class="logo" href="#home"><img src="assets/lexie-logo-icon.png" alt="">樂寫公益學習網 </a>
 <nav id="nav"></nav><button id="langBtn" style="border:0;background:none;font-weight:800">EN</button></header>
