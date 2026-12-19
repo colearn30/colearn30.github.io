@@ -58,20 +58,27 @@ $('#nav').innerHTML=`<a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a><
 function logout(){localStorage.removeItem('lexie_beta_session');location.hash='home';render()}
 $('#langBtn').onclick=()=>{lang=lang==='zh'?'en':'zh';localStorage.setItem('lexie_beta_lang',lang);render()};
 function home(){const en=lang==='en';app.innerHTML=`
-<section class="hero"><div><div class="eyebrow">${en?'COLEARN30':'樂寫公益學習網・新人可完整使用'}</div>
+<section class="hero"><div><div class="eyebrow">樂寫公益學習網・公益學習核心免費</div>
 <h1>${en?'Build your judgment. Let your voice carry.':'AI 時代，練出自己的判斷，讓表達更有力量'}</h1>
-<p class="lead">${en?'Every piece is assigned a human coach. Accumulate from your first piece to becoming an author.':'別的平台給你發表的地方，樂寫給你一條有人陪、走得完的作者之路。'}</p>
+<p class="lead">${en?'Every piece is assigned a human coach who reads and replies. Your work accumulates into an author page of your own.':'別的平台給你發表的地方，樂寫給你一條有人陪、走得完的作者之路。每篇文章都派一位真人指導者陪你修改，作品一篇篇累積成你自己的作者分頁。'}</p>
 <div class="formula"><span>閱讀</span><span>＋ 筆記・思考</span><span>＝ 寫作表達</span></div>
-<a class="btn" href="#auth">${en?'Start free':'免費開始・一分鐘註冊'}</a> <a class="btn ghost" href="#journey">${en?'See the journey':'看學習藍圖'}</a>
-<p class="notice">你的個人累積保存在此裝置，雲端同步即將推出；換裝置前請保留帳號資訊。</p></div>
+<a class="btn" href="#auth">免費開始・一分鐘註冊</a> <a class="btn ghost" href="#journey">看學習藍圖</a>
+<p class="small">個人累積保存在此裝置，雲端同步即將推出。</p></div>
 <img class="heroimg" src="assets/hundred-home-group.jpg" alt="樂寫志工團隊"></section>
-<section class="stats"><div class="stat"><b>50+</b>合作機構</div><div class="stat"><b>2,700+</b>使用者</div><div class="stat"><b>近 400</b>志工</div><div class="stat"><b>100 本</b>季度贈書基金</div></section>
-<section class="section"><h2>不同人生階段，都能找到寫作的理由</h2><div class="grid">
-${[['學生','留下學習與成長','作文・學習歷程'],['成人','分享專業與觀點','個人品牌・想法分享'],['退休人士','寫下人生與經驗','回憶錄・人生故事']].map(x=>`<div class="card"><span class="tag">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p><a href="#write">選題開始 →</a></div>`).join('')}</div></section>
+<section class="section"><div class="eyebrow">怎麼開始</div><h2>三步，寫下你的第一篇</h2>
+<p class="lead">不用先想好題目，也不用面對空白頁。系統依你的身分推薦題目和引導步驟，你只要跟著寫。</p>
+<div class="grid">${[['1 選題','書評、生活、旅行、觀點、故事、地方紀錄，依學生、成人、退休人士推薦適合的題目。'],['2 跟著引導寫','每題拆成小步：先寫判斷，再補證據與故事，最後連回自己的生活。'],['3 指導者陪改','送出後自動派一位真人指導者，先讀全文再給評語；退回修改時原文與意見並排對照。']].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
+<p><a class="btn" href="#write">選題開始寫 →</a></p></section>
+<section class="section"><h2>不同人生階段，都能找到寫作的理由</h2>
+<p class="lead">同一個平台，三種入口。學生留下學習歷程，成人累積專業觀點，退休人士寫下人生故事，最後都走向同一個身分：作者。</p>
+<div class="grid">${[['學生','留下學習與成長','作文與學習歷程不再交完就消失，每篇都有指導者回饋，累積成看得見的成長紀錄。'],['成人','分享專業與觀點','把工作經驗寫成有判斷的文章，累積個人品牌，進階可投稿專欄、上 Podcast。'],['退休人士','寫下人生與經驗','回憶錄與人生故事有人陪你整理，寫得好還能集結出書，留給家人。']].map(x=>`<div class="card"><span class="tag">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p><a href="#write">選題開始 →</a></div>`).join('')}</div></section>
 <section class="section"><div class="eyebrow">終極目標</div><h2>成為有自己判斷、能公開發表、並能指導他人的作者</h2>
-<div class="grid">${[['✍️ 寫出判斷','Lv1–3・真人指導者陪你改'],['📣 被看見發表','Lv4–5・書牆、專欄、Podcast'],['🤝 指導他人傳承','Lv6・教練與出書']].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></section>
-<section class="section"><h2>媒體與專欄</h2><div class="grid2">${mediaCards()}</div></section>
-<section class="section"><h2>名人講師・品牌型大師</h2><p class="lead">日常由累積型指導者陪改；大師只在晉升、出書、季度精選等重要時刻點評。</p><div class="grid2">${masterCards()}</div></section>`}
+<p class="lead">獎勵不是寫完就領，而是累積後解鎖的權利：先寫出判斷，再被看見發表，最後指導他人。完整門檻與每階解鎖在學習藍圖。</p>
+<div class="grid">${[['✍️ 寫出判斷','Lv1–3・真人指導者陪你改，累積公開書牆與贈書資格。'],['📣 被看見發表','Lv4–5・公開作者分頁、專欄投稿、Podcast 邀請、出書優先審。'],['🤝 指導他人傳承','Lv6・成為教練陪別人累積，頂點是首席教練與出書。']].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div>
+<p><a class="btn ghost" href="#journey">看完整學習藍圖 →</a></p></section>
+<section class="section"><h2>公開書牆精選</h2><p class="lead">歷年範本先讓你看見寫法；你的作品累積到 Lv2 後，也能公開上牆被讀者看見。</p>
+<div class="grid">${samples.map(s=>`<a class="card" href="${s.url}" target="_blank" rel="noopener"><span class="tag">${s.cat}</span><h3>${s.title}</h3><p>${s.text}</p><p class="small">${s.author}</p><b>閱讀全文 →</b></a>`).join('')}</div>
+<p><a class="btn ghost" href="#wall">逛公開書牆 →</a> <a class="btn ghost" href="#about">認識樂寫的故事與實績 →</a></p></section>`}
 function mediaCards(){return [
 ['中央社','報導・2023','服務 20+ 所學校、逾千名學生，出版第 4 本學童作品集','https://www.cna.com.tw/news/afe/202307170030.aspx'],
 ['科技新報','報導・2023','AI 取代不了學習歷程，學童作品成冊出書','https://technews.tw/2023/07/17/ai-cannot-replace-the-learning-process-it-is-an-important-ability-for-future-human-beings/'],
@@ -124,10 +131,25 @@ function rank(){const d=db(),rows=d.users.map(u=>({name:u.name,p:points(u),n:d.w
 app.innerHTML=`<section class="section"><h2>👑 排行榜</h2><p class="lead">累積經驗值與篇數即時更新；季度、學校與教練榜陸續推出。</p>
 <table><tr><th>名次</th><th>作者</th><th>經驗值</th><th>篇數</th><th>等級</th></tr>
 ${rows.length?rows.map((r,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${esc(r.name)}</td><td>${r.p}</td><td>${r.n}</td><td>Lv${levelOf(r.p)[0]} ${levelOf(r.p)[1]}</td></tr>`).join(''):'<tr><td colspan="5">尚無新人資料，註冊寫第一篇就會上榜。</td></tr>'}</table></section>`}
-function about(){app.innerHTML=`<section class="section"><h2>認識樂寫</h2><p class="lead">有讀有寫，真人指導，累積成作者。公益學習核心免費。</p>
+function about(){app.innerHTML=`<section class="section"><div class="eyebrow">認識樂寫</div>
+<h2>從偏鄉教室開始的公益寫作平台</h2>
+<p class="lead">樂寫公益學習網 CoLearn30 由吳孟霖與志工團隊推動，2018 年從新竹偏鄉校園的閱讀寫作課出發，2021 年上線成公益學習平台。核心信念很簡單：寫作不是天分，是有人陪、一步步累積出來的能力，所以學習核心免費，每篇文章都有真人指導者。</p>
 <img class="heroimg" src="assets/hundred-home-group.jpg" alt="樂寫志工團隊">
-<h2>名人講師・品牌型大師</h2><div class="grid2">${masterCards()}</div>
-<h2>媒體與專欄</h2><div class="grid2">${mediaCards()}</div></section>`}
+<section class="stats" style="margin-top:18px"><div class="stat"><b>50+</b>合作機構</div><div class="stat"><b>2,700+</b>使用者</div><div class="stat"><b>近 400</b>志工</div><div class="stat"><b>100 本</b>閱讀文化基金會贈書</div></section>
+<p class="small">數字來源：HundrED 國際教育創新平台收錄頁；贈書每季依排行榜頒給累積者，學員 20 名、教練 5 名。</p></section>
+<section class="section"><h2>走進偏鄉，也走進每個人的生活</h2>
+<p class="lead">最初服務新竹縣市偏鄉國小與國中，一學期四次實體課；疫情後轉線上，擴展到 20 所以上學校、逾千名學生。現在平台開放所有年齡：學生、成人、退休人士都能在同一條作者之路上累積。</p>
+<div class="grid">${[['2018 偏鄉教室','志工走進校園，用遊戲化教學激發靈感，陪孩子寫下第一篇文章。'],['2021 平台上線','樂寫公益學習網推出任務包、闖關與積分，讓在家學習的孩子維持寫作習慣。'],['出書與發表','學童作品集結成《小小世界》《未來世界》《探索無限》《書寫家鄉》《愛在萌芽》，超過 300 位孩子成為小作者。']].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></section>
+<section class="section"><h2>出版品</h2>
+<p class="lead">樂寫團隊與四塊玉文創出版《樂遊台灣》系列四冊，把地方走讀寫成書；學童作品集五冊，則是孩子們累積成作者的證明。累積到高階的學員，也有出書投稿與優先審的機會。</p>
+<p><a class="btn ghost" href="https://travelrick.github.io/" target="_blank" rel="noopener">看創辦人的書架與作品 →</a></p></section>
+<section class="section"><h2>名人講師・品牌型大師</h2>
+<p class="lead">日常文章由累積型指導者陪改；品牌型大師不常改文章，他們的出現本身就是獎勵與信任——只在晉升、出書投稿、季度精選等重要時刻親自點評。首批大師是創辦人吳孟霖與簡子惠老師。</p>
+<div class="grid2">${masterCards()}</div></section>
+<section class="section"><h2>媒體與專欄</h2>
+<p class="lead">以下每張卡都連到原文，性質標示清楚：報導是媒體採訪，專欄是創辦人親撰，國際收錄是 HundrED 平台頁。</p>
+<div class="grid2">${mediaCards()}</div>
+<p style="margin-top:18px"><a class="btn" href="#auth">免費開始，寫你的第一篇</a> <a class="btn ghost" href="#journey">先看學習藍圖</a></p></section>`}
 function render(){nav();const r=(location.hash||'#home').slice(1);({home,journey,auth,write,me:dashboard,wall,rank,about}[r]||home)();scrollTo(0,0)}
 addEventListener('hashchange',render);render();
 </script></body></html>
