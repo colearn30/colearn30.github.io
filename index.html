@@ -38,16 +38,30 @@ details.what{background:#fff;border:1px solid var(--line);border-radius:14px;pad
 .six .ic{font-size:28px}.ladder{background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
 .ladder p{margin:10px 0;text-wrap:balance}.lv{display:inline-block;background:var(--orange);color:#fff;border-radius:999px;padding:2px 12px;font-weight:800;font-size:14px;margin-right:10px}
 @media(max-width:800px){header{padding:10px 12px}.logo{flex:1}nav{order:3;flex:1 1 100%;flex-wrap:wrap;white-space:normal;justify-content:center;overflow:visible}nav a,nav button{padding:6px 8px}.goalgrid{grid-template-columns:1fr}.hero{padding-top:34px;gap:20px}h1{font-size:clamp(30px,9vw,44px);line-height:1.22}.hero{grid-template-columns:1fr}.hero>div:first-child{min-width:0}.leya{max-width:300px}.statw{padding:16px 8px;font-size:14px}.statw b{font-size:29px}.lead{font-size:17px}}
+
+.seniorBtn{background:#28755d;color:#fff;border:0;border-radius:999px;padding:9px 14px;font-weight:900;white-space:nowrap}
+body.senior{font-size:21px;line-height:1.85}body.senior .lead{font-size:23px}body.senior .small{font-size:18px}body.senior .btn{font-size:21px;padding:16px 26px}body.senior input,body.senior select,body.senior textarea{font-size:21px;padding:15px}body.senior nav a,body.senior nav button{font-size:17px;padding:10px 11px}
+.seniorHero{background:#fff;border:2px solid #bcd8c9;border-radius:26px;padding:30px}.bigSteps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.bigStep{background:#fff;border:2px solid var(--line);border-radius:22px;padding:24px}.bigStep .num{width:52px;height:52px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:28px;font-weight:900}
+.flow{display:grid;gap:0;max-width:760px}.flowStep{display:grid;grid-template-columns:56px 1fr;gap:16px}.flowStep .dot{width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:900;font-size:22px}.flowStep .body{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:14px}
+.voiceBtn{font-size:22px;padding:18px 28px;background:#28755d}.contactGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:800px){.bigSteps,.contactGrid{grid-template-columns:1fr}body.senior{font-size:20px}}
+
+.planPrice{font-size:clamp(25px,5vw,36px);font-weight:900;color:var(--orange);line-height:1.3;overflow-wrap:anywhere}
+.planSteps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:16px}
+.planStep .num{width:44px;height:44px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:900;margin-bottom:8px}
+.ctaRow{display:flex;gap:12px;flex-wrap:wrap}.ctaRow .btn{overflow-wrap:anywhere;text-align:center}
+.card{min-width:0}.planList{margin:8px 0;padding-left:1.3em}.planList li{margin:6px 0;overflow-wrap:anywhere}
+@media(max-width:800px){.ctaRow .btn{flex:1 1 100%}}
 </style></head><body>
 <header><a class="logo" href="#home"><img src="assets/lexie-logo-icon.png" alt="樂寫公益學習網標誌">樂寫公益學習網 </a>
-<nav id="nav" aria-label="主要導覽"></nav><button id="langBtn" aria-label="Switch language / 切換語言" title="English navigation; main content translation coming soon" style="border:0;background:none;font-weight:800">EN</button></header>
+<nav id="nav" aria-label="主要導覽"></nav><button class="seniorBtn" id="seniorBtn" aria-pressed="false">👵 長輩大字模式</button><button id="langBtn" aria-label="Switch language / 切換語言" title="English navigation; main content translation coming soon" style="border:0;background:none;font-weight:800">EN</button></header>
 <main class="wrap" id="app"></main>
 <footer class="wrap"><hr>樂寫公益學習網 CoLearn30 × CoWrite30｜個人累積保存在此裝置，雲端同步即將推出。換裝置、清除瀏覽器資料或使用無痕模式可能遺失，請定期在「我的累積」匯出備份。<br><span class="small">Your progress is saved on this device; cloud sync is coming soon.</span></footer>
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
 let lang=localStorage.getItem('lexie_beta_lang')||'zh';
-const T={zh:{home:'首頁',journey:'學習軌跡',wall:'公開書牆',rank:'排行榜',about:'認識樂寫',start:'開始學習',me:'我的累積',write:'寫作',login:'登入',logout:'登出'},
-en:{home:'Home',journey:'Journey',wall:'Public Wall',rank:'Leaderboard',about:'About',start:'Start Learning',me:'My Progress',write:'Write',login:'Log in',logout:'Log out'}};
+const T={zh:{home:'首頁',plans:'群組方案',senior:'退休出書',journey:'學習軌跡',wall:'公開書牆',rank:'排行榜',about:'認識樂寫',start:'開始學習',me:'我的累積',write:'寫作',login:'登入',logout:'登出'},
+en:{home:'Home',plans:'Group Plans',senior:'Retiree Book',journey:'Journey',wall:'Public Wall',rank:'Leaderboard',about:'About',start:'Start Learning',me:'My Progress',write:'Write',login:'Log in',logout:'Log out'}};
 const topics=[
 {id:'book',cat:'書評',title:'讀一本書，寫下你的判斷',guide:'一句話推薦 → 作者觀點 → 我的判斷與證據 → 推薦給誰'},
 {id:'life',cat:'生活',title:'一件小事，改變了我的想法',guide:'發生什麼 → 我原來怎麼想 → 現在怎麼看'},
@@ -73,7 +87,7 @@ const workCount=(u,d=db())=>d.works.filter(w=>w.email===u.email).length;
 const levelOf=(p,n=999)=>levels.filter(l=>p>=l[2]&&n>=l[4]).at(-1)||levels[0];
 const today=()=>new Date().toISOString().slice(0,10);
 function nav(){const u=me(),t=T[lang];$('#langBtn').textContent=lang==='zh'?'EN':'中文';
-$('#nav').innerHTML=`<a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a><a href="#journey">${t.journey}</a><a href="#about">${t.about}</a>${u?`<a href="#me">${t.me}</a><a href="#write">${t.write}</a><button onclick="logout()">${t.logout}</button>`:`<a href="#auth">${t.login}</a>`}<a class="cta" href="${u?'#write':'#auth'}">${t.start}</a>`}
+$('#nav').innerHTML=`<a href="#plans">${t.plans}</a><a href="#senior">${t.senior}</a><a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a><a href="#journey">${t.journey}</a><a href="#about">${t.about}</a>${u?`<a href="#me">${t.me}</a><a href="#write">${t.write}</a><button onclick="logout()">${t.logout}</button>`:`<a href="#auth">${t.login}</a>`}<a class="cta" href="${u?'#write':'#auth'}">${t.start}</a>`}
 function logout(){localStorage.removeItem('lexie_beta_session');location.hash='home';render()}
 $('#langBtn').onclick=()=>{lang=lang==='zh'?'en':'zh';localStorage.setItem('lexie_beta_lang',lang);render()};
 function home(){const en=lang==='en';app.innerHTML=`
@@ -108,10 +122,14 @@ function home(){const en=lang==='en';app.innerHTML=`
 <p class="small"><a href="#about">看媒體與專欄原文 →</a></p></section>
 
 <section class="section"><h2>你會得到什麼成果？</h2><div class="grid">
-<div class="card stage"><span class="tag">學生</span><h3>學習歷程檔案，寫得出來</h3><p>每篇反思都有判斷、證據與連結，累積成可整理進學習歷程的作品集，不用期末才回想。</p><a href="#write"><b>從書評題目開始 →</b></a></div>
-<div class="card stage g"><span class="tag">成人</span><h3>職場觀點，被看見</h3><p>把專業經驗寫成公開文章與作者分頁，累積到 Lv4 可投稿專欄，讓同行與主管看見你的判斷。</p><a href="#write"><b>從觀點題目開始 →</b></a></div>
-<div class="card stage n"><span class="tag">退休人士</span><h3>人生故事，留給家人</h3><p>一篇一個回憶，累積成完整的人生故事集；進階可投稿出書，把經驗傳給下一代。</p><a href="#write"><b>從故事題目開始 →</b></a></div>
+<div class="card stage"><span class="tag">學生</span><h3>學習歷程檔案，寫得出來</h3><p>每篇反思都有判斷、證據與連結，累積成可整理進學習歷程的作品集，不用期末才回想。</p><a href="#write"><b>從書評題目開始 →</b></a><br><a href="#plan-student"><b>學生歷程包方案 →</b></a></div>
+<div class="card stage g"><span class="tag">成人</span><h3>職場觀點，被看見</h3><p>把專業經驗寫成公開文章與作者分頁，累積到 Lv4 可投稿專欄，讓同行與主管看見你的判斷。</p><a href="#write"><b>從觀點題目開始 →</b></a><br><a href="#plan-enterprise"><b>企業讀書會方案 →</b></a></div>
+<div class="card stage n"><span class="tag">退休人士</span><h3>人生故事，留給家人</h3><p>一篇一個回憶，累積成完整的人生故事集；進階可投稿出書，把經驗傳給下一代。</p><a href="#senior"><b>退休出書・長輩友善入口 →</b></a><br><a href="#plan-retire"><b>退休出書方案 →</b></a></div>
 </div></section>
+
+<section class="section"><div class="eyebrow">群組方案</div><h2>三種群組，一起累積</h2>
+<p class="lead">學校班級、企業團隊、退休長輩與家人——有人陪、有流程、有看得見的成果。以下價格為參考價，依需求報價。</p>
+<div class="grid">${planCards()}</div></section>
 
 <section class="section"><h2>從這裡開始累積</h2><div class="grid six">
 ${[['🌱','每日一小步','每天打卡 +10 分，不斷線','#daily'],['🗂️','題目庫','六大分類・附技巧拆解','#write'],['🎒','任務包','領任務・寫作・積分','#missions'],['📖','文章總表','每一篇都在這裡','#articles'],['📕','出書投稿','Lv4 投稿資格與紀錄','#publish'],['👑','排行榜','每季贈書','#rank']].map(x=>`<a class="card" href="${x[3]}"><span class="ic" aria-hidden="true">${x[0]}</span><h3>${x[1]}</h3><p class="small">${x[2]}</p></a>`).join('')}
@@ -247,12 +265,133 @@ function faq(){app.innerHTML=`<section class="section"><h2>❓ 常見問題</h2>
 function publish(){const u=me(),p=u?points(u):0,n=u?workCount(u):0,lv=u?levelOf(p,n):levels[0];
 app.innerHTML=`<section class="section"><div class="card"><h2>📕 出書投稿</h2><p class="lead">Lv4（4,000 分＋25 篇）起具投稿資格，雲端投稿與審核即將推出。</p><p>${u?`你目前 Lv${lv[0]}・${p} 分・${n} 篇。`:'請先登入查看資格。'}</p>${u&&lv[0]>=4?'<p class="notice ok">你已達資格，雲端投稿開放後會優先通知。</p>':'<p><a class="btn" href="#write">繼續累積</a></p>'}</div></section>`}
 function notFound(){app.innerHTML=`<section class="section"><div class="card"><h2>找不到這一頁</h2><p>連結可能已變更。</p><a class="btn" href="#home">回首頁</a></div></section>`}
-const titles={home:'樂寫公益學習網 CoLearn30',journey:'學習軌跡｜樂寫',auth:'登入註冊｜樂寫',write:'選題寫作｜樂寫',me:'我的累積｜樂寫',wall:'公開書牆｜樂寫',rank:'排行榜｜樂寫',about:'認識樂寫',daily:'每日一小步｜樂寫',missions:'任務包｜樂寫',articles:'文章總表｜樂寫',rewards:'獎勵機制｜樂寫',faq:'常見問題｜樂寫',publish:'出書投稿｜樂寫'};
-function render(){nav();const r=(location.hash||'#home').slice(1);const routes={home,journey,auth,write,me:dashboard,wall,rank,about,daily,missions:missionsPage,articles,rewards,faq,publish};
+
+function toggleSenior(force){const on=typeof force==='boolean'?force:!document.body.classList.contains('senior');document.body.classList.toggle('senior',on);localStorage.setItem('lexie_senior_mode',on?'1':'0');const b=$('#seniorBtn');if(b){b.setAttribute('aria-pressed',on);b.textContent=on?'✓ 大字模式開啟中':'👵 長輩大字模式'}}
+function seniorDrafts(){try{return JSON.parse(localStorage.getItem('lexie_senior')||'{"stories":[],"bookings":[]}')}catch(e){return{stories:[],bookings:[]}}}
+function saveSenior(d){try{localStorage.setItem('lexie_senior',JSON.stringify(d));return true}catch(e){alert('儲存失敗，瀏覽器空間可能已滿。');return false}}
+let recog=null;
+function voiceInput(targetId,statusId){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;const st=document.getElementById(statusId);
+if(!SR){st.textContent='這個瀏覽器不支援語音輸入，請改用 Chrome，或請家人幫忙打字，也可以先預約電話訪談慢慢說。';return}
+if(recog){recog.stop();recog=null;st.textContent='已停止錄音。';return}
+recog=new SR();recog.lang='zh-TW';recog.interimResults=true;recog.continuous=true;const box=document.getElementById(targetId);const base=box.value;
+recog.onresult=e=>{let txt='';for(const r of e.results)txt+=r[0].transcript;box.value=(base?base+'\n':'')+txt};
+recog.onend=()=>{recog=null;st.textContent='錄音結束，文字已填入，可以再按一次繼續說。'};
+recog.onerror=e=>{st.textContent='語音辨識中斷（'+e.error+'），請確認麥克風權限後再試，或改用家人代打／電話訪談。'};
+st.textContent='正在聽您說話…說完再按一次按鈕停止。';recog.start()}
+function senior(){toggleSenior(true);const d=seniorDrafts();
+app.innerHTML=`<section class="section"><div class="seniorHero"><div class="eyebrow">退休出書・長輩友善</div>
+<h2>不用學電腦，慢慢說，<br>我們陪您把人生故事做成書</h2>
+<p class="lead">不會打字沒關係。您可以說話、請家人幫忙，或預約電話訪談，我們一步一步陪您完成。</p>
+<p><a class="btn voiceBtn" href="#senior-voice">🎤 我用說的</a> <a class="btn" href="#senior-book">📞 預約電話訪談</a> <a class="btn ghost" href="#senior-family">👨‍👩‍👧 家人幫我</a></p>
+<p class="notice">大字模式已開啟。所有按鈕都很大，不用註冊也能先留下故事和預約。</p></div></section>
+
+<section class="section"><h2>只要三步</h2><div class="bigSteps">
+<div class="bigStep"><div class="num">1</div><h3>說一個回憶</h3><p>小時候、結婚、工作、孩子、家鄉——想到哪裡說到哪裡，不用寫得漂亮。</p></div>
+<div class="bigStep"><div class="num">2</div><h3>我們整理成文</h3><p>訪談員或家人協助整理，您只要確認「這樣寫對不對」。</p></div>
+<div class="bigStep"><div class="num">3</div><h3>做成書送家人</h3><p>累積成故事集後，討論編輯、印刷本數與費用，確認才製作。</p></div></div></section>
+
+<section class="section" id="senior-voice"><div class="card"><h2>🎤 用說的留下故事</h2>
+<p class="lead">按綠色按鈕，開始說話，文字會自動出現。說完再按一次停止。</p>
+<form id="storyForm"><label>您的名字<input name="name" required placeholder="例如：王阿嬤"></label>
+<label>故事標題<input name="title" placeholder="例如：我小時候住在鄉下"></label>
+<label>故事內容<textarea id="storyText" name="text" required rows="8" placeholder="按下方按鈕用說的，或請家人幫忙打字"></textarea></label>
+<p><button type="button" class="btn voiceBtn" onclick="voiceInput('storyText','voiceStatus')">🎤 按我開始說話／停止</button></p>
+<p id="voiceStatus" role="status" class="notice">語音輸入需要 Chrome 等支援的瀏覽器與麥克風權限；不支援也沒關係，可用電話訪談。</p>
+<label>聯絡電話或 LINE（方便我們回覆）<input name="contact" placeholder="家人電話也可以"></label>
+<button class="btn">💾 先保存在這台裝置</button><p id="storyMsg" role="status"></p></form>
+<p class="small">已保存 ${d.stories.length} 則故事（只在此裝置，雲端同步即將推出；重要故事請家人協助備份或寄給我們）。</p></div></section>
+
+<section class="section" id="senior-family"><div class="card"><h2>👨‍👩‍👧 家人代寫／代操作</h2>
+<p class="lead">家人可以幫長輩打字、整理照片、預約訪談。請在故事或預約表單的聯絡欄填家人電話，並註明「我是家人代填」。</p>
+<ul><li>長輩口述，家人打字或按語音輸入</li><li>家人先預約，我們打電話訪談長輩</li><li>紙本手稿拍照傳 LINE，我們協助打字</li></ul></div></section>
+
+<section class="section"><h2>📞 電話／LINE 聯絡我們</h2><div class="contactGrid">
+<a class="card" href="https://line.me/R/ti/p/@765ekqvw" target="_blank" rel="noopener"><h3>💬 LINE 官方帳號</h3><p>瘋城×樂寫｜公益行動平臺<br><b>@765ekqvw</b></p><p>點這裡加入，傳訊息或照片給我們。</p></a>
+<div class="card"><h3>📞 電話訪談</h3><p>不用自己打來，先填下方預約表，我們依約定時間打給您或家人。</p><a class="btn" href="#senior-book">預約我們打給您</a></div>
+<a class="card" href="mailto:rick.wind30@gmail.com?subject=${encodeURIComponent('退休出書諮詢')}"><h3>✉️ Email</h3><p>rick.wind30@gmail.com</p><p>家人可協助寄送故事或照片。</p></a>
+</div></section>
+
+<section class="section"><div class="card"><h2>✉️ 紙本寄送說明</h2>
+<p class="lead">已經寫在紙上也沒關係，不用重打。</p>
+<ol><li>先用 LINE（@765ekqvw）或 Email 聯絡我們，取得收件地址與寄送方式（避免寄錯）。</li>
+<li>手稿請影印或拍照留一份在家裡，原稿用掛號寄出。</li>
+<li>信封內附姓名、電話、家人聯絡人，我們收到後會回覆確認。</li>
+<li>我們協助打字整理，再寄回或傳給家人確認內容。</li></ol></div></section>
+
+<section class="section" id="senior-book"><div class="card"><h2>📅 故事訪談預約</h2>
+<p class="lead">填好後先保存在此裝置，並可用 LINE 或 Email 把預約內容傳給我們，我們確認後回覆。</p>
+<form id="bookForm"><label>長輩姓名<input name="name" required></label>
+<label>聯絡人（本人或家人）<input name="contactName" required placeholder="例如：女兒小美"></label>
+<label>電話<input name="phone" required inputmode="tel" placeholder="方便接電話的號碼"></label>
+<label>希望訪談方式<select name="method"><option>電話訪談</option><option>LINE 通話</option><option>家人陪同視訊</option><option>先寄紙本再電話確認</option></select></label>
+<label>方便時間<input name="time" required placeholder="例如：週二下午 2–4 點"></label>
+<label>想寫的主題<textarea name="topic" rows="4" placeholder="例如：童年、從軍、工作、家庭、家鄉變化"></textarea></label>
+<button class="btn">💾 保存預約</button> <button type="button" class="btn alt" id="sendBook">✉️ 用 Email 傳給我們</button>
+<p id="bookMsg" role="status"></p></form>
+<p class="small">已保存 ${d.bookings.length} 筆預約（只在此裝置；傳送給我們後才算完成預約）。</p></div></section>
+
+<section class="section"><h2>📕 出書流程</h2><div class="flow">
+${[['先聊聊','電話或 LINE 了解想寫的故事、給誰看、希望幾本。'],['訪談整理','分次訪談或家人代寫，整理成一篇篇故事，您確認內容。'],['編輯排版','補照片、修文字、排版成書稿，先看樣張確認。'],['確認費用','依頁數、本數、印刷方式報價，確認後才製作，不先收不明費用。'],['印刷交付','印好寄送到家，家人一起翻開您的人生故事。']].map((x,i)=>`<div class="flowStep"><div class="dot">${i+1}</div><div class="body"><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`).join('')}
+</div><p class="notice">費用依編輯、頁數與印刷本數而定，訪談後提供估價，確認才進行。先留下故事或預約，不代表一定要出書。</p></section>`;
+$('#storyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),dd=seniorDrafts();dd.stories.push({name:f.get('name'),title:f.get('title')||'未命名故事',text:f.get('text'),contact:f.get('contact'),date:new Date().toISOString()});if(saveSenior(dd))$('#storyMsg').innerHTML='<span class="notice ok" style="display:block">故事已保存在這台裝置。請家人協助備份，或用 LINE／Email 傳給我們。</span>'};
+const bookText=()=>{const f=new FormData($('#bookForm'));return `退休出書訪談預約\n長輩姓名：${f.get('name')}\n聯絡人：${f.get('contactName')}\n電話：${f.get('phone')}\n方式：${f.get('method')}\n方便時間：${f.get('time')}\n主題：${f.get('topic')}`};
+$('#bookForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),dd=seniorDrafts();dd.bookings.push(Object.fromEntries(f.entries()));if(saveSenior(dd))$('#bookMsg').innerHTML='<span class="notice ok" style="display:block">預約已保存在這台裝置。請再按「用 Email 傳給我們」或用 LINE 傳送，才算完成預約。</span>'};
+$('#sendBook').onclick=()=>{if(!$('#bookForm').reportValidity())return;location.href='mailto:rick.wind30@gmail.com?subject='+encodeURIComponent('退休出書訪談預約')+'&body='+encodeURIComponent(bookText())}}
+
+const plansData=[
+{id:'plan-student',tag:'學生・學校／班級／社團',title:'學生歷程包',desc:'把閱讀反思累積成學習歷程檔案可用素材與個人作品集，期末不用從零回想。',price:'NT$6,000/學期起'},
+{id:'plan-enterprise',tag:'企業・團隊',title:'企業讀書會',desc:'用讀書會寫作提升員工參與，累積公開專欄素材，留下 ESG 與人才培育紀錄。',price:'NT$12萬/企業/年起'},
+{id:'plan-retire',tag:'退休・長輩與家人',title:'退休出書',desc:'訪談整理人生故事，編輯成書留給家人；大字、少步驟，家人可代操作。',price:'NT$8萬/本起'}];
+function planCards(){return plansData.map((x,i)=>`<div class="card stage ${i===1?'g':i===2?'n':''}"><span class="tag">${x.tag}</span><h3>${x.title}</h3><p>${x.desc}</p><p class="planPrice">${x.price}</p><p class="small">參考價，依需求報價</p><a href="#${x.id}"><b>看${x.title}方案 →</b></a></div>`).join('')}
+function planCTA(subject){return `<section class="section"><div class="card"><h2>先聊聊你的需求</h2><p class="lead">告訴我們人數、目標與希望的時間，我們先了解需求，再依需求報價並說明進行方式，確認後才開始。</p><div class="ctaRow"><a class="btn" href="https://line.me/R/ti/p/@765ekqvw" target="_blank" rel="noopener">LINE 官方帳號 @765ekqvw 諮詢</a><a class="btn ghost" href="mailto:rick.wind30@gmail.com?subject=${encodeURIComponent(subject)}">Email：rick.wind30@gmail.com</a></div><p class="small">LINE：瘋城×樂寫｜公益行動平臺（@765ekqvw）。也可由家人、老師或企業窗口代為聯絡。</p></div></section>`}
+function plansPage(){app.innerHTML=`<section class="section"><div class="eyebrow">群組方案</div>
+<h2>三種群組，一起累積成看得見的成果</h2>
+<p class="lead">樂寫核心學習免費；群組方案提供陪伴、回饋、整理與成果製作。價格皆為參考價，依人數、篇數、場次與製作深度依需求報價。</p>
+<div class="grid">${planCards()}</div>
+<p class="notice" style="margin-top:18px">誠實說明：我們陪你累積與整理，但不保證刊登、出版或升學結果；成果取決於投入、作品品質與各校／媒體／出版社的審核。</p></section>
+${planCTA('樂寫群組方案諮詢')}`}
+function planPage(key){const P={
+student:{tag:'群組方案・學生・學校／班級／社團',title:'學生歷程包',subject:'學生歷程包諮詢',
+lead:'一學期有節奏地選題、寫作、收到指導者回饋，再把歷程整理好——讓學習歷程檔案有素材可用，也累積成自己的作品集。',
+outcomes:[['學習歷程檔案可用','每篇反思留下動機、過程、判斷與證據，整理成可再依各校格式挑選改寫的歷程素材。'],['個人作品集','書評與主題文章一篇篇累積，形成看得見成長的作品集與作者分頁素材。'],['自己的判斷','練習主張、證據與連結，不只摘要書本內容，寫出屬於自己的觀點。']],
+steps:[['選題寫作','依興趣與課程選書選題，用分解步驟完成第一稿。'],['指導者回饋','指導者針對判斷、證據與表達給回饋，學生修改再累積。'],['整理歷程','學期末整理篇目、反思與成長軌跡，挑出歷程檔案與作品集素材。']],
+fit:'適合國中、高中、大學生，以及學校、班級、社團或學習小組。未成年學生公開作品前，需家長／學校同意。',
+price:'NT$6,000/學期起',priceNote:'參考價，依需求報價：依學生人數、篇數、指導者回饋次數與歷程整理深度調整。',
+honest:'誠實說明：我們提供寫作陪伴、回饋與整理協助，不保證升學、申請或刊登結果，也不代寫；各校學習歷程格式與審查標準不同，學生仍需依學校規定自行挑選與改寫。',
+extra:'<p><a class="btn ghost" href="#write">先免費選題寫第一篇 →</a></p>'},
+enterprise:{tag:'群組方案・企業・團隊',title:'企業讀書會',subject:'企業讀書會諮詢',
+lead:'把讀書會從「讀過」變成「寫得出來、看得見」：員工寫下判斷、教練陪改，企業得到參與紀錄與可公開的專欄素材。',
+outcomes:[['員工參與率看得見','參與人數、完成篇數與參與率整理成紀錄，讓推動成效有依據追蹤。'],['公開專欄素材','經作者與企業同意的文章，可整理成公開專欄素材，展現團隊觀點。'],['ESG 與人才培育紀錄','閱讀、寫作與終身學習的推動過程，留下可供 ESG 與人才培育敘事使用的紀錄素材。']],
+steps:[['試點','先用一個部門或小組試點，確認書單、節奏與參與方式。'],['讀書會寫作','共讀後每人寫下判斷與工作連結，不只心得摘要。'],['教練回饋','教練回饋觀點與表達，協助修改成可分享的文章。'],['成果報告','彙整參與率、篇數、精選文章與下一步建議，交付成果報告。']],
+fit:'適合想推動閱讀文化、領導力表達或跨部門交流的企業與團隊；可從試點開始，再擴大到全公司。',
+price:'NT$12萬/企業/年起',priceNote:'參考價，依需求報價：依參與人數、場次、教練回饋篇數、專欄整理與成果報告深度調整。',
+honest:'誠實說明：我們提供流程、教練回饋與成果整理，不保證特定員工參與率、媒體刊登或 ESG 評級／查證結果；公開專欄需作者與企業同意並經審核。',
+extra:'<p><a class="btn ghost" href="#about">先認識樂寫的實績與媒體專欄 →</a></p>'},
+retire:{tag:'群組方案・退休・長輩與家人',title:'退休出書',subject:'退休出書方案諮詢',
+lead:'不用學電腦，也不用寫得漂亮。慢慢說，我們陪長輩把人生故事整理、編輯，成書留給家人。',
+outcomes:[['人生故事成書','童年、工作、家庭與家鄉的回憶，整理成一本留給家人的故事書。'],['家人一起參與','家人可陪訪、代操作、整理照片，讓成書過程也成為全家的回憶。'],['長輩友善','大字、少步驟：用說的、電話訪談或紙本手稿都可以，不必先學打字。']],
+steps:[['訪談','電話、LINE 或家人陪同訪談，一次聊一個回憶，長輩友善、少步驟。'],['整理','訪談員或家人協助整理成文，長輩只要確認「這樣寫對不對」；家人代操作也可以。'],['編輯','補照片、修文字、排版成書稿，先看樣張再確認。'],['出版','依確認的頁數與本數印刷交付，把人生故事成書留給家人。']],
+fit:'適合退休長輩與想為父母、祖父母留紀錄的家人。可開啟本站「長輩大字模式」，或直接從長輩友善入口用語音、預約電話訪談、紙本寄送開始。',
+price:'NT$8萬/本起',priceNote:'參考價，依需求報價：依訪談次數、整理與編輯深度、頁數、照片數量與印刷本數調整，確認估價後才製作。',
+honest:'誠實說明：此方案是陪伴整理與紀念成書，不保證商業出版、出版社刊登或銷售結果；出版形式與費用會在訪談後依需求說明，確認後才進行。',
+extra:'<p><a class="btn" href="#senior">退休出書・長輩友善入口（大字・語音・預約）→</a></p>'}
+}[key];if(!P)return notFound();
+app.innerHTML=`<section class="section"><div class="eyebrow">${P.tag}</div><h2>${P.title}</h2><p class="lead">${P.lead}</p>${P.extra}
+<h2>你會得到的成果</h2><div class="grid">${P.outcomes.map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></section>
+<section class="section"><h2>進行流程</h2><div class="planSteps">${P.steps.map((x,i)=>`<div class="card planStep"><div class="num">${i+1}</div><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></section>
+<section class="section"><div class="grid2"><div class="card"><span class="tag">價格</span><p class="planPrice">${P.price}</p><p>${P.priceNote}</p></div>
+<div class="card"><span class="tag">適合誰</span><p>${P.fit}</p></div></div>
+<p class="notice" style="margin-top:18px">${P.honest}</p>
+<p><a href="#plans"><b>← 看全部群組方案</b></a></p></section>
+${planCTA(P.subject)}`}
+
+
+const titles={plans:'群組方案｜樂寫','plan-student':'學生歷程包｜樂寫','plan-enterprise':'企業讀書會｜樂寫','plan-retire':'退休出書方案｜樂寫',senior:'退休出書・長輩友善｜樂寫',home:'樂寫公益學習網 CoLearn30',journey:'學習軌跡｜樂寫',auth:'登入註冊｜樂寫',write:'選題寫作｜樂寫',me:'我的累積｜樂寫',wall:'公開書牆｜樂寫',rank:'排行榜｜樂寫',about:'認識樂寫',daily:'每日一小步｜樂寫',missions:'任務包｜樂寫',articles:'文章總表｜樂寫',rewards:'獎勵機制｜樂寫',faq:'常見問題｜樂寫',publish:'出書投稿｜樂寫'};
+function render(){nav();const r=(location.hash||'#home').slice(1);const routes={plans:plansPage,'plan-student':()=>planPage('student'),'plan-enterprise':()=>planPage('enterprise'),'plan-retire':()=>planPage('retire'),senior,home,journey,auth,write,me:dashboard,wall,rank,about,daily,missions:missionsPage,articles,rewards,faq,publish};
 if(r.startsWith('edit-')){document.title='編輯文章｜樂寫';write(Number(r.slice(5)))}
 else if(routes[r]){document.title=titles[r]||titles.home;routes[r]()}
 else{document.title='找不到這一頁｜樂寫';notFound()}
 if(lang==='en'&&!$('#enNote')){const n=document.createElement('p');n.id='enNote';n.className='notice';n.textContent='English navigation is available; main content is currently in Chinese, full translation coming soon.';app.prepend(n)}
 scrollTo(0,0)}
-addEventListener('hashchange',render);render();
+$('#seniorBtn').onclick=()=>toggleSenior();if(localStorage.getItem('lexie_senior_mode')==='1')toggleSenior(true);addEventListener('hashchange',render);render();
 </script></body></html>
