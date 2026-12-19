@@ -278,11 +278,22 @@ recog.onresult=e=>{let txt='';for(const r of e.results)txt+=r[0].transcript;box.
 recog.onend=()=>{recog=null;st.textContent='錄音結束，文字已填入，可以再按一次繼續說。'};
 recog.onerror=e=>{st.textContent='語音辨識中斷（'+e.error+'），請確認麥克風權限後再試，或改用家人代打／電話訪談。'};
 st.textContent='正在聽您說話…說完再按一次按鈕停止。';recog.start()}
+
+const CHAPTERS=[['第一章','工程師的十七年','你做過最久的工作是什麼？它教會你什麼？'],['第二章','轉個彎旅行','哪一趟旅行改變了你？'],['第三章','走進偏鄉，樂寫開始','你幫助過誰？為什麼一直記得？'],['第四章','寫下來，變成書','只能留一篇文章給家人，你想寫什麼？'],['第五章','給家人的話','你想對家人說什麼？']];
+const WU_DEMO=[['吳孟霖','工程師的十七年',0,'我在聯發科做 5G 數據機軟體，十七年。工程師把複雜問題拆小一步步解開，寫作也一樣：先回答一個問題，寫好一篇。AI 時代下，最難的不是開始，而是持續累積。'],['吳孟霖','轉個彎旅行',1,'旅行教我轉彎。計畫趕不上變化時換一條路，反而看見沒想過的風景。我把這些寫成「轉個彎旅行」，也帶大家走讀新竹舊城、將軍村與北埔。'],['吳孟霖','走進偏鄉，樂寫開始',2,'孩子缺的不是天分，是有人陪他把想法寫下來。樂寫因此開始：選一本書、挑一個題目，每篇有真人指導者陪改。50 多所機構、2,700 多位使用者、近 400 位志工一起累積。'],['吳孟霖','寫下來，變成書',3,'一篇約八百到一千兩百字，大字排版加照片約兩到三頁；二十篇就是四十到六十頁的書。不用一次寫一本，只要一次回答一個問題。'],['吳孟霖','給家人的話：持續累積',4,'寫人生故事不是為了出名，是把走過的路留給家人。學生公益免費，退休出書付費支持公益。先聊三十分鐘，試答一題看看。']];
+function loadWuDemo(){const d=seniorDrafts();d.stories=WU_DEMO.map(x=>({name:x[0],title:x[1],chapter:x[2],text:x[3],date:new Date().toISOString()}));saveSenior(d);location.hash='#ebook'}
+function ebook(){toggleSenior(true);const d=seniorDrafts();const name=(d.stories[0]&&d.stories[0].name)||'長輩';
+app.innerHTML=`<section class="section"><div class="card" style="text-align:center"><div class="eyebrow">電子書預覽</div><h2 style="font-size:44px">轉個彎，寫人生</h2><p class="lead">${esc(name)} 的人生故事</p><img src="assets/coach-wu-meng-lin.jpeg" alt="作者照片" style="width:200px;height:200px;object-fit:cover;border-radius:50%"></div></section>
+<section class="section"><div class="card"><h2>目錄</h2>${CHAPTERS.map((c,i)=>`<p style="font-size:24px">${c[0]}　${c[1]}（${d.stories.filter(x=>+x.chapter===i).length} 篇）</p>`).join('')}
+<p><button class="btn" onclick="exportEbook()">⬇️ 匯出電子書 HTML</button> <button class="btn alt" onclick="window.print()">🖨️ 列印／存 PDF</button> <a class="btn ghost" href="#senior">回退休出書</a></p></div></section>
+${CHAPTERS.map((c,i)=>`<section class="section"><div class="card"><p class="eyebrow">${c[0]}</p><h2>${c[1]}</h2><p class="notice">訪談問題：${c[2]}</p>${d.stories.filter(x=>+x.chapter===i).map(x=>`<h3>${esc(x.title)}</h3><p style="font-size:22px;line-height:1.9">${esc(x.text)}</p>`).join('')||'<p>這一章還沒有文章，先回答上面的問題。</p>'}</div></section>`).join('')}`}
+function exportEbook(){const d=seniorDrafts();const html='<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>人生故事電子書</title><style>body{font-family:serif;font-size:21px;line-height:1.9;max-width:760px;margin:40px auto;padding:24px}h1{font-size:44px}h2{color:#b64f12}</style></head><body><h1>轉個彎，寫人生</h1>'+CHAPTERS.map((c,i)=>`<h2>${c[0]} ${c[1]}</h2>`+d.stories.filter(x=>+x.chapter===i).map(x=>`<h3>${esc(x.title)}</h3><p>${esc(x.text)}</p>`).join('')).join('')+'</body></html>';
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='退休出書電子書.html';a.click()}
 function senior(){toggleSenior(true);const d=seniorDrafts();
 app.innerHTML=`<section class="section"><div class="seniorHero"><div class="eyebrow">退休出書・長輩友善</div>
 <h2>不用學電腦，慢慢說，<br>我們陪您把人生故事做成書</h2>
 <p class="lead">不會打字沒關係。您可以說話、請家人幫忙，或預約電話訪談，我們一步一步陪您完成。</p>
-<p><button type="button" class="btn voiceBtn" onclick="document.getElementById('senior-voice').scrollIntoView({behavior:'smooth'})">🎤 我用說的</button> <button type="button" class="btn" onclick="document.getElementById('senior-book').scrollIntoView({behavior:'smooth'})">📞 預約電話訪談</button> <button type="button" class="btn ghost" onclick="document.getElementById('senior-family').scrollIntoView({behavior:'smooth'})">👨‍👩‍👧 家人幫我</button></p>
+<p><button type="button" class="btn voiceBtn" onclick="document.getElementById('senior-voice').scrollIntoView({behavior:'smooth'})">🎤 我用說的</button> <button type="button" class="btn" onclick="document.getElementById('senior-book').scrollIntoView({behavior:'smooth'})">📞 預約電話訪談</button> <button type="button" class="btn ghost" onclick="document.getElementById('senior-family').scrollIntoView({behavior:'smooth'})">👨‍👩‍👧 家人幫我</button> <button type="button" class="btn alt" onclick="loadWuDemo()">📖 看範例電子書</button> <a class="btn ghost" href="#ebook">電子書預覽</a></p>
 <p class="notice">大字模式已開啟。所有按鈕都很大，不用註冊也能先留下故事和預約。</p></div></section>
 
 <section class="section"><h2>只要三步</h2><div class="bigSteps">
@@ -293,7 +304,7 @@ app.innerHTML=`<section class="section"><div class="seniorHero"><div class="eyeb
 <section class="section" id="senior-voice"><div class="card"><h2>🎤 用說的留下故事</h2>
 <p class="lead">按綠色按鈕，開始說話，文字會自動出現。說完再按一次停止。</p>
 <form id="storyForm"><label>您的名字<input name="name" required placeholder="例如：王阿嬤"></label>
-<label>故事標題<input name="title" placeholder="例如：我小時候住在鄉下"></label>
+<label>這一章<select name="chapter"><option value="0">第一章</option><option value="1">第二章</option><option value="2">第三章</option><option value="3">第四章</option><option value="4">第五章</option></select></label><label>故事標題<input name="title" placeholder="例如：我小時候住在鄉下"></label>
 <label>故事內容<textarea id="storyText" name="text" required rows="8" placeholder="按下方按鈕用說的，或請家人幫忙打字"></textarea></label>
 <p><button type="button" class="btn voiceBtn" onclick="voiceInput('storyText','voiceStatus')">🎤 按我開始說話／停止</button></p>
 <p id="voiceStatus" role="status" class="notice">重要：本站目前沒有雲端上傳。語音只會轉成文字顯示在這台裝置，不會自動傳給我們。留下故事後，請按下方「用 Email 傳給我們」或複製內容傳 LINE，我們收到才算完成。語音需要 Chrome 與麥克風權限；不支援可用電話訪談。</p>
@@ -333,7 +344,7 @@ app.innerHTML=`<section class="section"><div class="seniorHero"><div class="eyeb
 <section class="section"><h2>📕 出書流程</h2><div class="flow">
 ${[['先聊聊','電話或 LINE 了解想寫的故事、給誰看、希望幾本。'],['訪談整理','分次訪談或家人代寫，整理成一篇篇故事，您確認內容。'],['編輯排版','補照片、修文字、排版成書稿，先看樣張確認。'],['確認費用','費用私下討論，依頁數、本數與印刷方式說明，確認後才製作。'],['印刷交付','印好寄送到家，家人一起翻開您的人生故事。']].map((x,i)=>`<div class="flowStep"><div class="dot">${i+1}</div><div class="body"><h3>${x[0]}</h3><p>${x[1]}</p></div></div>`).join('')}
 </div><p class="notice">費用私下討論，依編輯、頁數與印刷本數說明，確認才進行。先留下故事或預約，不代表一定要出書。</p></section>`;
-$('#storyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),dd=seniorDrafts();dd.stories.push({name:f.get('name'),title:f.get('title')||'未命名故事',text:f.get('text'),contact:f.get('contact'),date:new Date().toISOString()});if(saveSenior(dd))$('#storyMsg').innerHTML='<span class="notice ok" style="display:block">故事已保存在這台裝置。請家人協助備份，或用 LINE／Email 傳給我們。</span>'};
+$('#storyForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),dd=seniorDrafts();dd.stories.push({chapter:+f.get('chapter'),name:f.get('name'),title:f.get('title')||'未命名故事',text:f.get('text'),contact:f.get('contact'),date:new Date().toISOString()});if(saveSenior(dd))$('#storyMsg').innerHTML='<span class="notice ok" style="display:block">故事已保存在這台裝置。請家人協助備份，或用 LINE／Email 傳給我們。</span>'};
 const bookText=()=>{const f=new FormData($('#bookForm'));return `退休出書訪談預約\n長輩姓名：${f.get('name')}\n聯絡人：${f.get('contactName')}\n電話：${f.get('phone')}\n方式：${f.get('method')}\n方便時間：${f.get('time')}\n主題：${f.get('topic')}`};
 $('#bookForm').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),dd=seniorDrafts();dd.bookings.push(Object.fromEntries(f.entries()));if(saveSenior(dd))$('#bookMsg').innerHTML='<span class="notice ok" style="display:block">預約已保存在這台裝置。請再按「用 Email 傳給我們」或用 LINE 傳送，才算完成預約。</span>'};
 $('#sendBook').onclick=()=>{if(!$('#bookForm').reportValidity())return;location.href='mailto:rick.wind30@gmail.com?subject='+encodeURIComponent('退休出書訪談預約')+'&body='+encodeURIComponent(bookText())};
@@ -387,8 +398,8 @@ app.innerHTML=`<section class="section"><div class="eyebrow">${P.tag}</div><h2>$
 ${planCTA(P.subject)}`}
 
 
-const titles={plans:'群組方案｜樂寫','plan-student':'學生歷程包｜樂寫','plan-enterprise':'企業讀書會｜樂寫','plan-retire':'退休出書方案｜樂寫',senior:'退休出書・長輩友善｜樂寫',home:'樂寫公益學習網 CoLearn30',journey:'學習軌跡｜樂寫',auth:'登入註冊｜樂寫',write:'選題寫作｜樂寫',me:'我的累積｜樂寫',wall:'公開書牆｜樂寫',rank:'排行榜｜樂寫',about:'認識樂寫',daily:'每日一小步｜樂寫',missions:'任務包｜樂寫',articles:'文章總表｜樂寫',rewards:'獎勵機制｜樂寫',faq:'常見問題｜樂寫',publish:'出書投稿｜樂寫'};
-function render(){nav();const r=(location.hash||'#home').slice(1);const routes={plans:plansPage,'plan-student':()=>planPage('student'),'plan-enterprise':()=>planPage('enterprise'),'plan-retire':()=>planPage('retire'),senior,home,journey,auth,write,me:dashboard,wall,rank,about,daily,missions:missionsPage,articles,rewards,faq,publish};
+const titles={plans:'群組方案｜樂寫','plan-student':'學生歷程包｜樂寫','plan-enterprise':'企業讀書會｜樂寫','plan-retire':'退休出書方案｜樂寫',senior:'退休出書・長輩友善｜樂寫',ebook:'電子書預覽｜樂寫',home:'樂寫公益學習網 CoLearn30',journey:'學習軌跡｜樂寫',auth:'登入註冊｜樂寫',write:'選題寫作｜樂寫',me:'我的累積｜樂寫',wall:'公開書牆｜樂寫',rank:'排行榜｜樂寫',about:'認識樂寫',daily:'每日一小步｜樂寫',missions:'任務包｜樂寫',articles:'文章總表｜樂寫',rewards:'獎勵機制｜樂寫',faq:'常見問題｜樂寫',publish:'出書投稿｜樂寫'};
+function render(){nav();const r=(location.hash||'#home').slice(1);const routes={plans:plansPage,'plan-student':()=>planPage('student'),'plan-enterprise':()=>planPage('enterprise'),'plan-retire':()=>planPage('retire'),senior,ebook,home,journey,auth,write,me:dashboard,wall,rank,about,daily,missions:missionsPage,articles,rewards,faq,publish};
 if(r.startsWith('edit-')){document.title='編輯文章｜樂寫';write(Number(r.slice(5)))}
 else if(routes[r]){document.title=titles[r]||titles.home;routes[r]()}
 else{document.title='找不到這一頁｜樂寫';notFound()}
