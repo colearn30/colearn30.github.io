@@ -439,7 +439,7 @@ ${g==='student'?`<p><a class="btn genBtn" href="#auth">${u?'已登入，重新�
 <label>申請時用的 Email<input id="actEmailIn" type="email" placeholder="you@example.com"></label>
 <p><button type="button" class="btn genBtn" onclick="redeemCode('${g}')">開通解鎖</button> <span id="actMsg" class="small"></span></p>`}
 <p class="small">誠實說明：目前是裝置版，開通狀態保存在此裝置；雲端版上線後改由伺服器驗證，開通碼綁帳號、換裝置也能用。未開通者即使看得到這一頁，也拿不到完整題目與檔案。</p>
-</div></section>${g==='adult'?adultMoneySection():''}${readingDesign()}`}
+</div></section>${g==='adult'?adultMoneySection('pack'):''}${readingDesign()}`}
 function redeemCode(g){const code=document.getElementById('actCodeIn').value.trim().toUpperCase(),email=document.getElementById('actEmailIn').value.trim(),msg=document.getElementById('actMsg');
 if(!email||code!==actCode(g,email)){msg.textContent='開通碼或 Email 不正確，請確認管理員給的碼與申請 Email。';return}
 const a=accessStore();a[g]={ok:true,email,at:new Date().toISOString()};saveAccess(a);render();window.scrollTo(0,0)}
@@ -750,7 +750,7 @@ function groupEntryCards(){return `<div class="grid">
 <div class="card stage n"><span class="tag">退休・付費服務</span><h3>📖 退休出書</h3><p><b>流程：</b>下載 MD 任務包 → 個人 AI 語音訪談 → 上傳回來 → 一鍵生成書稿。</p><p class="small">長輩網站停留最短，家人幫三分鐘。</p><p><a class="btn" href="#pack-senior">退休任務包 →</a></p><a href="#plan-retire"><b>看方案說明</b></a></div>
 </div>`}
 
-function adultMoneySection(){return `<section class="section"><div class="eyebrow">成人誘因・商業變現路徑</div>
+function adultMoneySection(ctx){const primary=ctx==='enterprise'?'<a class="btn" href="#apply-adult">申請成人／企業方案 →</a>':'<a class="btn" href="#plan-enterprise">看成人／企業方案 →</a>';const secondary=ctx==='pack'?'<a class="btn ghost" href="#apply-adult">申請開通成人任務包 →</a>':'<a class="btn ghost" href="#pack-adult">成人觀點任務包 →</a>';return `<section class="section"><div class="eyebrow">成人誘因・商業變現路徑</div>
 <h2>成人寫作，不只累積，也能走向接案與演講</h2>
 <p class="lead">像創作者一樣，先累積可被看見的作品與作者頁，再把專業變成機會。樂寫提供舞台、編輯陪伴與媒合入口；<b>收入歸作者</b>，不保證收入、邀約、刊登或出版結果。</p>
 <div class="grid">
@@ -759,7 +759,7 @@ function adultMoneySection(){return `<section class="section"><div class="eyebro
 <div class="card stage g"><span class="tag">3・變成機會</span><h3>接案・演講・顧問媒合</h3><p>累積到可信任的作者品牌後，可媒合接案、演講邀約、顧問諮詢、課程與企業讀書會帶領等機會，逐步發展成第二專業甚至職業。</p></div>
 </div>
 <p class="notice" style="margin-top:18px"><b>收入與權利說清楚：</b>接案、演講、顧問等收入歸作者本人；著作權歸作者。樂寫的角色是提供累積流程、公開舞台與媒合／編輯協助，媒合與服務方式私下確認。機會取決於作品品質、專業領域與市場需求，不保證一定有收入或邀約。</p>
-<p><a class="btn" href="#plan-enterprise">看成人／企業方案 →</a> <a class="btn ghost" href="#pack-adult">成人觀點任務包 →</a></p></section>`}
+<p>${primary} ${secondary}</p></section>`}
 
 function freeEntryCard(){return `<div class="card" style="margin-top:16px"><span class="tag">自由寫作區・公益共用</span>
 <h3>✍️ 不分群組：自由選書寫書評＋每日一小步</h3>
@@ -809,7 +809,7 @@ app.innerHTML=`<section class="section"><div class="eyebrow">${P.tag}</div><h2>$
 <div class="card"><span class="tag">適合誰</span><p>${P.fit}</p></div></div>
 <p class="notice" style="margin-top:18px">${P.honest}</p>
 <p><a href="#plans"><b>← 看全部群組方案</b></a></p></section>
-${P.monetize?adultMoneySection():''}
+${P.monetize?adultMoneySection('enterprise'):''}
 ${planCTA(P.subject)}`}
 
 
@@ -820,5 +820,5 @@ else if(routes[r]){document.title=titles[r]||titles.home;routes[r]()}
 else{document.title='找不到這一頁｜樂寫';notFound()}
 if(lang==='en'&&!$('#enNote')){const n=document.createElement('p');n.id='enNote';n.className='notice';n.textContent='English navigation is available; main content is currently in Chinese, full translation coming soon.';app.prepend(n)}
 scrollTo(0,0)}
-$('#seniorBtn').onclick=()=>toggleSenior();if(localStorage.getItem('lexie_senior_mode')==='1')toggleSenior(true);addEventListener('hashchange',render);render();
+$('#seniorBtn').onclick=()=>toggleSenior();if(localStorage.getItem('lexie_senior_mode')==='1')toggleSenior(true);addEventListener('hashchange',render);document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash){e.preventDefault();window.scrollTo({top:0,behavior:'smooth'})}});render();
 </script></body></html>
