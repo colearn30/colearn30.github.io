@@ -3,3 +3,8 @@
 群組方案（費用私下討論；不保證刊登、出版或升學結果）：學生歷程包（學習歷程檔案可用素材與作品集）；企業讀書會（員工參與率、公開專欄素材、ESG 紀錄）；退休出書（人生故事成書留給家人，長輩友善、家人可代操作）。諮詢：LINE 官方帳號 @765ekqvw（https://line.me/R/ti/p/@765ekqvw）、Email rick.wind30@gmail.com。
 
 公益與付費分界：學生學習與學習歷程累積屬公益免費；成人企業讀書會與退休出書屬付費服務，費用私下討論，付費支持學生公益。
+三群組任務包：學生與成人在網站累積（學生歷程任務包、成人觀點任務包）；退休長輩下載 MD 任務包交給個人 AI 語音訪談，完成後上傳回網站依章節歸位生成書稿，網站停留時間最短。
+網站結構：三群組各有流程（學生歷程公益免費、企業讀書會付費、退休出書付費 MD 流程），自由寫作區（書評自由選書＋每日一小步）三群組共用公益贈書與排行榜。
+Access: full task-pack questions and MD download require login (students, free) or an activation code issued by admin after bank-transfer confirmation (adult/retiree paid services). Reading model: private by default, assigned readers, opt-in public wall with auto-ranked featuring.
+Role-based dashboard: after login, navigation and home show only the user's group (student portfolio / enterprise / retiree book / free writing) plus shared free writing; other groups are collapsed but reachable, identity can be switched.
+Simplified to two identities after login: student (portfolio + free writing) and adult (enterprise book club / column / book publishing incl. retiree MD flow + free writing). Adults can all publish a book.

@@ -94,11 +94,48 @@ const points=(u,d=db())=>d.works.filter(w=>w.email===u.email).reduce((a,w)=>a+(w
 const workCount=(u,d=db())=>d.works.filter(w=>w.email===u.email).length;
 const levelOf=(p,n=999)=>levels.filter(l=>p>=l[2]&&n>=l[4]).at(-1)||levels[0];
 const today=()=>new Date().toISOString().slice(0,10);
+/* ===== 身分化後台：登入後只顯示自己身分相關內容 =====
+   未登入=行銷首頁看全部三群組（探索）；登入後=依註冊身分收斂導覽與首頁，
+   其他群組收進「其他身分方案」折疊區，想看再展開，不礙眼也不封鎖。 */
+function roleKey(u){return u?.role==='學生'?'student':'adult'}
+const ROLE_CFG={
+student:{label:'學生・公益免費',icon:'🎓',main:['#pack-student','我的學習歷程'],cta:['#write','繼續寫一篇'],
+ desc:'你的主線：學生歷程任務包 4 單元 12 篇，在網站寫、勾選進度，期末整理成學習歷程素材。',
+ next:[['#pack-student','打開學生任務包'],['#write','選題寫一篇'],['#articles','文章總表']]},
+adult:{label:'成人・企業／專欄／出書',icon:'💼',main:['#pack-adult','企業讀書會'],cta:['#pack-adult','繼續累積'],
+ desc:'成人都可以出書。你的三條線：企業讀書會任務包累積觀點、寫專欄、退休出書下載 MD 給個人 AI。自由寫作共用。',
+ next:[['#pack-adult','企業任務包'],['#write','寫專欄觀點'],['#pack-senior','出書（MD 下載上傳）']]},
+senior:{label:'退休・出書',icon:'📖',main:['#pack-senior','我的出書'],cta:['#pack-senior','下載任務包'],
+ desc:'你的主線最簡單：下載 MD 任務包給個人 AI 語音訪談，完成上傳回來，一鍵生成書稿。網站不用久留。',
+ next:[['#pack-senior','退休任務包（MD 下載上傳）'],['#senior','長輩友善入口（大字・語音）'],['#ebook','看範例電子書']]},
+teacher:{label:'老師・陪跑',icon:'🧑‍🏫',main:['#pack-student','學生歷程'],cta:['#free','自由寫作'],
+ desc:'你的主線：陪學生走學習歷程任務包，自己也能自由寫作累積。',
+ next:[['#pack-student','學生任務包'],['#wall','公開書牆'],['#rank','排行榜']]},
+free:{label:'自由寫作者',icon:'✍️',main:['#free','自由寫作'],cta:['#write','寫書評'],
+ desc:'你的主線：自由選書寫書評＋每日一小步，好玩累積，公益贈書共用。',
+ next:[['#write','寫書評'],['#daily','每日一小步'],['#missions','趣味任務包']]}};
 function nav(){const u=me(),t=T[lang];$('#langBtn').textContent=lang==='zh'?'EN':'中文';
-$('#nav').innerHTML=`<a href="#plan-student">${t.student}</a><a href="#plan-enterprise">${t.enterprise}</a><a href="#pack-senior">${t.senior}</a><a href="#free">${t.free}</a><a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a><a href="#about">${t.about}</a>${u?`<a href="#me">${t.me}</a><button onclick="logout()">${t.logout}</button>`:`<a href="#auth">${t.login}</a>`}<a class="cta" href="${u?'#free':'#auth'}">${t.start}</a>`}
-function logout(){localStorage.removeItem('lexie_beta_session');location.hash='home';render()}
+const sb=$('#seniorBtn');if(sb)sb.style.display=(!u||roleKey(u)==='adult')?'':'none';
+if(!u){$('#nav').innerHTML=`<a href="#plan-student">${t.student}</a><a href="#plan-enterprise">${t.enterprise}</a><a href="#pack-senior">${t.senior}</a><a href="#free">${t.free}</a><a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a><a href="#about">${t.about}</a><a href="#auth">${t.login}</a><a class="cta" href="#auth">${t.start}</a>`;return}
+const k=roleKey(u),c=ROLE_CFG[k];
+const shared=k==='adult'?`<a href="#pack-senior">出書</a><a href="#free">${t.free}</a><a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a>`:k==='senior'?`<a href="#free">${t.free}</a>`:k==='free'?`<a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a>`:`<a href="#free">${t.free}</a><a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a>`;
+$('#nav').innerHTML=`<a href="${c.main[0]}"><b>${c.main[1]}</b></a>${shared}<a href="#me">${t.me}</a><button onclick="logout()">${t.logout}</button><a class="cta" href="${c.cta[0]}">${c.cta[1]}</a>`}
+function switchRole(r){const d=db(),u=d.users.find(x=>x.email===session());if(!u)return;u.role=r;save(d);render()}
+function otherGroups(k){const other=k==='student'?['💼 成人方案（企業／專欄／出書，付費）','#plan-enterprise']:['🎓 學生歷程包（公益免費）','#plan-student'];
+return `<details class="what" style="max-width:none;margin-top:18px"><summary><b>另一個身分方案（平常收起來，想看再展開）</b></summary><p class="small">登入後只顯示你的身分相關內容。身分改變或家人代操作，從這裡進：</p><p><a class="btn ghost" href="${other[1]}">${other[0]}</a></p><p class="small">身分選錯了？<select onchange="switchRole(this.value)" aria-label="切換身分"><option value="">切換我的身分…</option><option>學生</option><option>成人</option></select></p></details>`}
+function roleHome(u){const k=roleKey(u),c=ROLE_CFG[k],p=points(u),n=workCount(u),lv=levelOf(p,n);
+let prog='';try{if(k==='student'||k==='adult'){const pr=packProgress(k);prog=`任務包進度 ${pr.done}／${pr.total} 篇`}else if(k==='senior'){prog=`已累積 ${seniorDrafts().stories.length} 篇故事`}}catch(e){}
+app.innerHTML=`<section class="section"><div class="eyebrow">${c.icon} ${c.label}・你的後台</div>
+<h2>${esc(u.name)}，回來了</h2><p class="lead">${c.desc}</p>
+<div class="card stage"><span class="tag">Lv${lv[0]} ${lv[1]}・${p} 分・${n} 篇${prog?'・'+prog:''}</span>
+<h3>下一步</h3><p>${c.next.map((x,i)=>`<a class="btn ${i?'ghost':''}" href="${x[0]}">${x[1]} →</a>`).join(' ')}</p>
+<p class="small">資料保存在此裝置，雲端同步即將推出；請定期在「我的累積」匯出備份。</p></div>
+${k==='free'?'':freeEntryCard()}
+${k==='senior'?'':`<div class="grid" style="margin-top:16px"><a class="card" href="#wall"><h3>公開書牆</h3><p class="small">看大家的公開作品</p></a><a class="card" href="#rank"><h3>排行榜・贈書</h3><p class="small">累積積分，公益贈書共用</p></a><a class="card" href="#me"><h3>我的累積</h3><p class="small">文章、進度與備份</p></a></div>`}
+${otherGroups(k)}</section>`}
+function logout(){toggleSenior(false);localStorage.removeItem('lexie_beta_session');location.hash='home';render()}
 $('#langBtn').onclick=()=>{lang=lang==='zh'?'en':'zh';localStorage.setItem('lexie_beta_lang',lang);render()};
-function home(){const en=lang==='en';app.innerHTML=`
+function home(){const u0=me();if(u0)return roleHome(u0);const en=lang==='en';app.innerHTML=`
 <section class="hero"><div><div class="eyebrow">樂寫公益學習網</div>
 <h1>${en?'Build <span class="o">your judgment</span>.<br>Let your voice carry.':'<span class="hline">AI 時代，</span><span class="hline">練出<span class="o">自己的判斷</span>，</span><span class="hline">讓表達更有力量！</span>'}</h1>
 <p class="lead">學生寫出能用的學習歷程，成人累積看得見的專欄，退休把人生故事留給家人。選一本書、<span class="nb">挑一個題目</span>，一篇一篇累積成<span class="nb">你的成果。</span></p>
@@ -177,17 +214,17 @@ function journey(){const u=me(),p=u?points(u):0,lv=levelOf(p,u?workCount(u):0);a
 <p><a class="btn" href="${u?'#write':'#auth'}">下一步：寫第一篇</a></p></section>`}
 function auth(){app.innerHTML=`<section class="section grid2"><div class="card"><h2>新人註冊</h2><p class="notice warn"><b>重要：</b>資料只保存在此瀏覽器，換裝置、清除資料或無痕模式可能遺失。請勿使用常用或重要密碼；雲端同步即將推出，註冊後請定期匯出備份。</p>
 <form id="reg"><label>顯示名稱<input name="name" required></label><label>Email<input name="email" type="email" required></label>
-<label>身分<select name="role"><option>學生</option><option>成人學習者</option><option>退休人士</option><option>老師</option></select></label>
+<label>身分<select name="role"><option>學生</option><option>成人</option></select></label><p class="small">學生：學習歷程＋自由寫作（公益免費）。成人：企業讀書會／專欄／出書（含退休 MD 流程）＋自由寫作。</p>
 <label>密碼（至少 8 碼，勿用常用密碼）<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn">註冊並開始</button></form></div>
 <div class="card"><h2>登入</h2><form id="login"><label>Email<input name="email" type="email" required></label>
 <label>密碼<input name="password" type="password" required autocomplete="current-password"></label><button class="btn alt">登入</button></form><p id="msg" role="status"></p>
 <details><summary><b>忘記密碼（本機重置）</b></summary><p class="small">此裝置版無 Email 寄送。輸入註冊 Email 與顯示名稱一致後可重設；雲端版將改用 Email 驗證。</p><form id="reset"><label>Email<input name="email" type="email" required></label><label>顯示名稱<input name="name" required></label><label>新密碼<input name="password" type="password" minlength="8" required></label><button class="btn ghost">重設密碼</button></form></details></div></section>`;
 $('#reg').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),d=db(),email=f.get('email').trim().toLowerCase();
 if(d.users.some(u=>u.email===email))return $('#msg').textContent='此 Email 已註冊，請直接登入。';
-const sa=salt();d.users.push({name:f.get('name').trim(),email,role:f.get('role'),salt:sa,pw:await hashPw(f.get('password'),sa),checkins:[],missionsDone:[]});if(!save(d))return;localStorage.setItem('lexie_beta_session',email);location.hash='me';render()};
+const sa=salt();d.users.push({name:f.get('name').trim(),email,role:f.get('role'),salt:sa,pw:await hashPw(f.get('password'),sa),checkins:[],missionsDone:[]});if(!save(d))return;localStorage.setItem('lexie_beta_session',email);location.hash='home';render()};
 $('#login').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),d=db(),u=d.users.find(u=>u.email===f.get('email').trim().toLowerCase());let ok=false;
 if(u&&u.salt)ok=u.pw===await hashPw(f.get('password'),u.salt);else if(u&&u.pw===legacyHash(f.get('password'))){ok=true;u.salt=salt();u.pw=await hashPw(f.get('password'),u.salt);save(d)}
-if(!ok)return $('#msg').textContent='帳號或密碼不正確。';localStorage.setItem('lexie_beta_session',u.email);location.hash='me';render()};
+if(!ok)return $('#msg').textContent='帳號或密碼不正確。';localStorage.setItem('lexie_beta_session',u.email);location.hash='home';render()};
 $('#reset').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),d=db(),u=d.users.find(u=>u.email===f.get('email').trim().toLowerCase()&&u.name===f.get('name').trim());
 if(!u)return $('#msg').textContent='Email 與顯示名稱不符，無法重置。';u.salt=salt();u.pw=await hashPw(f.get('password'),u.salt);save(d);$('#msg').textContent='密碼已重設，請登入。'}}
 function write(editId){const u=me();if(!u)return location.hash='auth';const old=editId?db().works.find(w=>w.id===editId&&w.email===u.email):null;
@@ -216,7 +253,8 @@ app.innerHTML=`<section class="section"><div class="card"><span class="tag">Lv${
 <p class="notice warn">資料只在此瀏覽器。換裝置、清除資料或無痕模式可能遺失，請匯出備份。</p>
 <p><b style="font-size:34px">${p}</b> 經驗值・${works.length} 篇・${esc(u.role)}</p>
 ${next?`<p>距離 Lv${next[0]} ${next[1]}：還差 ${Math.max(0,next[2]-p)} 分、${Math.max(0,next[4]-works.length)} 篇</p><div class="progress" role="progressbar" aria-valuenow="${Math.min(100,Math.round(p/next[2]*100))}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.min(100,p/next[2]*100)}%"></i></div>`:'<p>已達最高階。</p>'}
-<p><a class="btn" href="#write">寫作</a> <a class="btn ghost" href="#daily">每日一小步</a> <a class="btn ghost" href="#articles">文章總表</a></p>
+<p>${ROLE_CFG[roleKey(u)].next.map((x,i)=>`<a class="btn ${i?'ghost':''}" href="${x[0]}">${x[1]}</a>`).join(' ')}</p>
+<p class="small">目前身分：<b>${esc(u.role)}</b>，後台只顯示此身分相關內容。 <select onchange="switchRole(this.value)" aria-label="切換身分"><option value="">切換身分…</option><option>學生</option><option>成人學習者</option><option>退休人士</option><option>老師</option><option>自由寫作者</option></select></p>
 <p><button class="btn alt" onclick="exportData()">匯出備份 JSON</button> <label class="btn ghost">匯入備份<input type="file" accept="application/json" class="hidden" onchange="importData(event)"></label></p>
 <details><summary><b>修改密碼</b></summary><form id="chpw"><label>目前密碼<input name="old" type="password" required></label><label>新密碼<input name="new" type="password" minlength="8" required></label><button class="btn ghost">修改</button></form><p id="pwmsg"></p></details></div>
 <h2>我的文章</h2><div class="grid">${works.length?works.map(w=>`<div class="card"><span class="tag">${esc(w.cat)}</span><h3>${esc(w.title)}</h3><p>${esc(w.judgment)}</p><p class="small">狀態：${esc(w.status)}・${w.points} 分・${w.public?'公開（此裝置）':'私有'}</p><p><button class="btn ghost" onclick="location.hash='edit-${w.id}'">編輯</button> <button class="btn ghost" onclick="delWork(${w.id})">刪除</button></p></div>`).join(''):'<div class="card">還沒有文章，第一篇等你來寫。</div>'}</div></section>`;
