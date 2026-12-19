@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>樂寫公益學習網｜測試版</title><meta name="description" content="別的平台給你發表的地方，樂寫給你一條有人陪、走得完的作者之路。每篇文章都有真人指導者，累積成作者。">
+<meta property="og:title" content="樂寫公益學習網｜測試版"><meta property="og:description" content="AI 時代，練出自己的判斷，讓表達更有力量。"><meta property="og:image" content="assets/hundred-home-group.jpg">
+<style>
+:root{--paper:#fbf6ec;--ink:#34261d;--muted:#75665c;--orange:#e86f2c;--navy:#183b5c;--card:#fff;--line:#eadfce;--green:#28755d}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.65}
+a{color:inherit}button,input,select,textarea{font:inherit}button{cursor:pointer}.wrap{max-width:1120px;margin:auto;padding:0 20px}
+header{position:sticky;top:10px;z-index:5;margin:10px auto;max-width:1120px;background:#ffffffee;border:1px solid var(--line);border-radius:999px;padding:8px 14px;display:flex;align-items:center;gap:14px;box-shadow:0 8px 30px #5b3b1d18}
+.logo{display:flex;align-items:center;gap:8px;font-weight:900;text-decoration:none;white-space:nowrap}.logo img{width:34px;height:34px;object-fit:contain}
+nav{display:flex;gap:4px;align-items:center;overflow:auto;white-space:nowrap}nav a,nav button{border:0;background:none;text-decoration:none;padding:7px 9px;border-radius:999px;font-size:14px}nav a:hover,nav button:hover{background:#f3e7d6}
+.cta{margin-left:auto;background:var(--orange);color:#fff!important;font-weight:800;padding:9px 16px!important}.beta{background:#fff1d6;color:#8a5410;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;align-items:center;padding:54px 0 34px}.eyebrow{color:var(--orange);font-weight:900;letter-spacing:.08em}
+h1{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(38px,6vw,68px);line-height:1.12;margin:10px 0}h2{font-family:Georgia,"Noto Serif TC",serif;font-size:clamp(28px,4vw,42px);line-height:1.25;margin:8px 0}h3{margin:6px 0}
+.lead{font-size:19px;color:var(--muted)}.formula{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.formula span{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 12px;font-weight:800}
+.btn{display:inline-block;border:0;border-radius:999px;background:var(--orange);color:white;text-decoration:none;font-weight:900;padding:12px 20px}.btn.alt{background:var(--navy)}.btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.heroimg{width:100%;border-radius:28px;box-shadow:0 20px 50px #5b3b1d25}.section{padding:38px 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 24px #5b3b1d0d}.card a{text-decoration:none}.tag{display:inline-block;background:#eef6f1;color:var(--green);border-radius:999px;padding:2px 9px;font-size:13px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:var(--navy);color:#fff;border-radius:20px;padding:20px}.stat b{font-size:32px;display:block}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.level{border-top:6px solid var(--orange)}.level.done{border-color:var(--green);background:#f0f8f3}
+form{display:grid;gap:12px}label{font-weight:800}input,select,textarea{width:100%;border:1px solid #d8c8b4;border-radius:14px;padding:11px 13px;background:#fff}textarea{min-height:110px}
+.notice{background:#fff4d8;border:1px solid #ecd28d;border-radius:16px;padding:14px}.ok{background:#eaf6ef;border-color:#a9d8bd}.hidden{display:none!important}
+.progress{height:12px;background:#eee0cd;border-radius:999px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--orange),#f3a712)}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:18px;overflow:hidden}th,td{padding:13px;border-bottom:1px solid var(--line);text-align:left}
+.master{display:flex;gap:16px;align-items:flex-start}.master img{width:112px;height:112px;border-radius:50%;object-fit:cover}.small{color:var(--muted);font-size:14px}
+footer{padding:36px 0 50px;color:var(--muted)}@media(max-width:800px){.hero,.grid,.grid2,.levels{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}header{border-radius:22px;align-items:flex-start;flex-wrap:wrap}.cta{margin-left:0}.master{flex-direction:column}}
+</style></head><body>
+<header><a class="logo" href="#home"><img src="assets/lexie-logo-icon.png" alt="">樂寫公益學習網 <span class="beta">測試版</span></a>
+<nav id="nav"></nav><button id="langBtn" style="border:0;background:none;font-weight:800">EN</button></header>
+<main class="wrap" id="app"></main>
+<footer class="wrap"><hr>樂寫公益學習網 CoLearn30 × CoWrite30｜測試版資料只存在你的瀏覽器，不連正式資料庫。<br><span class="small">Beta data stays in your browser only.</span></footer>
+<script>
+const $=s=>document.querySelector(s), app=$('#app');
+let lang=localStorage.getItem('lexie_beta_lang')||'zh';
+const T={zh:{home:'首頁',journey:'學習軌跡',wall:'公開書牆',rank:'排行榜',about:'認識樂寫',start:'開始學習',me:'我的累積',write:'寫作',login:'登入',logout:'登出'},
+en:{home:'Home',journey:'Journey',wall:'Public Wall',rank:'Leaderboard',about:'About',start:'Start Learning',me:'My Progress',write:'Write',login:'Log in',logout:'Log out'}};
+const topics=[
+{id:'book',cat:'書評',title:'讀一本書，寫下你的判斷',guide:'一句話推薦 → 作者觀點 → 我的判斷與證據 → 推薦給誰'},
+{id:'life',cat:'生活',title:'一件小事，改變了我的想法',guide:'發生什麼 → 我原來怎麼想 → 現在怎麼看'},
+{id:'travel',cat:'旅行',title:'走進一個地方，寫下你看見的人',guide:'場景 → 人物 → 感受 → 留下的問題'},
+{id:'view',cat:'觀點',title:'AI 時代，什麼能力最值得累積？',guide:'主張 → 理由 → 例子 → 回應反方'},
+{id:'story',cat:'故事',title:'寫一段家人的故事',guide:'人物 → 轉折 → 一句記得的話 → 意義'},
+{id:'local',cat:'地方紀錄',title:'記錄你的家鄉或校園',guide:'觀察 → 訪談 → 變化 → 希望'}];
+const samples=[
+{title:'《詭畫》書評範本',author:'歷年範本',cat:'書評',url:'https://cowrite30.com/2025/05/04/weirdpaintings/',text:'從故事懸念走到自己的判斷。'},
+{title:'《唐鳳的破框思考力》',author:'Abby・歷年範本',cat:'書評',url:'https://cowrite30.com/2024/01/07/thinking-2/',text:'把書中觀點連到自己的學習。'},
+{title:'The Secret of Da Dao Cheng',author:'English Column',cat:'旅行',url:'https://taihowwantour.wixsite.com/home/post/the-secret-of-da-dao-cheng',text:'A place, its people, and what remains.'}];
+const levels=[[1,'新芽',0,'寫作、每篇派指導者'],[2,'累積者',300,'公開書牆、季度榜'],[3,'書評作者',1500,'作者分頁公開、贈書資格'],[4,'專欄作者',4000,'專欄投稿、Podcast 邀請、出書優先審、可申請教練'],[5,'指導者',7000,'指導他人、教練階梯'],[6,'首席教練',12000,'里程碑點評、年度出書優先']];
+const db=()=>JSON.parse(localStorage.getItem('lexie_beta_db')||'{"users":[],"works":[]}');
+const save=d=>localStorage.setItem('lexie_beta_db',JSON.stringify(d));
+const session=()=>localStorage.getItem('lexie_beta_session')||'';
+const me=()=>db().users.find(u=>u.email===session());
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hash=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return String(h)};
+const points=u=>db().works.filter(w=>w.email===u.email).reduce((a,w)=>a+w.points,0);
+const levelOf=p=>levels.filter(l=>p>=l[2]).at(-1)||levels[0];
+function nav(){const u=me(),t=T[lang];$('#langBtn').textContent=lang==='zh'?'EN':'中文';
+$('#nav').innerHTML=`<a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a><a href="#journey">${t.journey}</a><a href="#about">${t.about}</a>${u?`<a href="#me">${t.me}</a><a href="#write">${t.write}</a><button onclick="logout()">${t.logout}</button>`:`<a href="#auth">${t.login}</a>`}<a class="cta" href="${u?'#write':'#auth'}">${t.start}</a>`}
+function logout(){localStorage.removeItem('lexie_beta_session');location.hash='home';render()}
+$('#langBtn').onclick=()=>{lang=lang==='zh'?'en':'zh';localStorage.setItem('lexie_beta_lang',lang);render()};
+function home(){const en=lang==='en';app.innerHTML=`
+<section class="hero"><div><div class="eyebrow">${en?'COLEARN30 BETA':'樂寫測試版・新人可完整使用'}</div>
+<h1>${en?'Build your judgment. Let your voice carry.':'AI 時代，練出自己的判斷，讓表達更有力量'}</h1>
+<p class="lead">${en?'Every piece is assigned a human coach. Accumulate from your first piece to becoming an author.':'別的平台給你發表的地方，樂寫給你一條有人陪、走得完的作者之路。'}</p>
+<div class="formula"><span>閱讀</span><span>＋ 筆記・思考</span><span>＝ 寫作表達</span></div>
+<a class="btn" href="#auth">${en?'Start free':'免費開始・一分鐘註冊'}</a> <a class="btn ghost" href="#journey">${en?'See the journey':'看學習藍圖'}</a>
+<p class="notice">測試版：帳號與文章只存在這台裝置的瀏覽器，不連舊資料庫；請勿填真實密碼或敏感個資。</p></div>
+<img class="heroimg" src="assets/hundred-home-group.jpg" alt="樂寫志工團隊"></section>
+<section class="stats"><div class="stat"><b>50+</b>合作機構</div><div class="stat"><b>2,700+</b>使用者</div><div class="stat"><b>近 400</b>志工</div><div class="stat"><b>100 本</b>季度贈書基金</div></section>
+<section class="section"><h2>不同人生階段，都能找到寫作的理由</h2><div class="grid">
+${[['學生','留下學習與成長','作文・學習歷程'],['成人','分享專業與觀點','個人品牌・想法分享'],['退休人士','寫下人生與經驗','回憶錄・人生故事']].map(x=>`<div class="card"><span class="tag">${x[0]}</span><h3>${x[1]}</h3><p>${x[2]}</p><a href="#write">選題開始 →</a></div>`).join('')}</div></section>
+<section class="section"><div class="eyebrow">終極目標</div><h2>成為有自己判斷、能公開發表、並能指導他人的作者</h2>
+<div class="grid">${[['✍️ 寫出判斷','Lv1–3・真人指導者陪你改'],['📣 被看見發表','Lv4–5・書牆、專欄、Podcast'],['🤝 指導他人傳承','Lv6・教練與出書']].map(x=>`<div class="card"><h3>${x[0]}</h3><p>${x[1]}</p></div>`).join('')}</div></section>
+<section class="section"><h2>媒體與專欄</h2><div class="grid2">${mediaCards()}</div></section>
+<section class="section"><h2>名人講師・品牌型大師</h2><p class="lead">日常由累積型指導者陪改；大師只在晉升、出書、季度精選等重要時刻點評。</p><div class="grid2">${masterCards()}</div></section>`}
+function mediaCards(){return [
+['中央社','報導・2023','服務 20+ 所學校、逾千名學生，出版第 4 本學童作品集','https://www.cna.com.tw/news/afe/202307170030.aspx'],
+['科技新報','報導・2023','AI 取代不了學習歷程，學童作品成冊出書','https://technews.tw/2023/07/17/ai-cannot-replace-the-learning-process-it-is-an-important-ability-for-future-human-beings/'],
+['今周刊','專欄・2023・吳孟霖撰','樂寫公益學習網兩周年回顧','https://www.businesstoday.com.tw/article/category/183034/post/202306170007/'],
+['HundrED','國際收錄・芬蘭','50+ 機構・2,700+ 使用者・近 400 位志工','https://hundred.org/en/innovations/omo-mentorship-for-real-world-expression']
+].map(x=>`<a class="card" href="${x[3]}" target="_blank" rel="noopener"><span class="tag">${x[1]}</span><h3>${x[0]}</h3><p>${x[2]}</p><b>看原文 →</b></a>`).join('')}
+function masterCards(){return `
+<div class="card master"><img src="assets/coach-wu-meng-lin.jpeg" alt="吳孟霖"><div><h3>吳孟霖</h3><b>樂寫創辦人・17 年工程師 × 作家 × 志工</b><p class="small">TEDxTKU 2015、今周刊專欄 91 篇、演講 111 場、2025 程有威教育科技金獎・教育創新 100</p><a href="https://travelrick.github.io/" target="_blank" rel="noopener">創辦人網站 →</a></div></div>
+<div class="card master"><img src="assets/coach-chien-tzu-hui.jpeg" alt="簡子惠"><div><h3>簡子惠</h3><b>Gemini AI 認證講師</b><p class="small">AI 教學、評量設計與學習陪伴——讓教學創新，成為可以實踐的日常。</p><a href="https://leona-education-sharing.azt156.chatgpt.site/" target="_blank" rel="noopener">簡老師的 AI 教學分享 →</a></div></div>`}
+function journey(){const u=me(),p=u?points(u):0,lv=levelOf(p);app.innerHTML=`<section class="section"><div class="eyebrow">學習藍圖</div>
+<h2>終極目標：成為有自己判斷、能公開發表、並能指導他人的作者</h2><p class="lead">目前 ${u?`Lv${lv[0]} ${lv[1]}・${p} 分`:'尚未登入'}。每篇文章都會派一位指導者；獎勵是累積後解鎖的權利。</p>
+<div class="levels">${levels.map(l=>`<div class="card level ${p>=l[2]?'done':''}"><span class="tag">Lv${l[0]}</span><h3>${l[1]}</h3><b>${l[2]} 分</b><p>${l[3]}</p></div>`).join('')}</div>
+<p><a class="btn" href="${u?'#write':'#auth'}">下一步：寫第一篇</a></p></section>`}
+function auth(){app.innerHTML=`<section class="section grid2"><div class="card"><h2>新人註冊</h2><p class="notice">測試版只存本機瀏覽器，請用測試密碼。</p>
+<form id="reg"><label>顯示名稱<input name="name" required></label><label>Email<input name="email" type="email" required></label>
+<label>身分<select name="role"><option>學生</option><option>成人學習者</option><option>退休人士</option><option>老師</option></select></label>
+<label>密碼<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn">註冊並開始</button></form></div>
+<div class="card"><h2>登入</h2><form id="login"><label>Email<input name="email" type="email" required></label>
+<label>密碼<input name="password" type="password" required autocomplete="current-password"></label><button class="btn alt">登入</button></form><p id="msg"></p></div></section>`;
+$('#reg').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),d=db(),email=f.get('email').trim().toLowerCase();
+if(d.users.some(u=>u.email===email))return $('#msg').textContent='此 Email 已註冊，請直接登入。';
+d.users.push({name:f.get('name'),email,role:f.get('role'),pw:hash(f.get('password'))});save(d);localStorage.setItem('lexie_beta_session',email);location.hash='me';render()};
+$('#login').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),u=db().users.find(u=>u.email===f.get('email').trim().toLowerCase()&&u.pw===hash(f.get('password')));
+if(!u)return $('#msg').textContent='帳號或密碼不正確。';localStorage.setItem('lexie_beta_session',u.email);location.hash='me';render()}}
+function write(){const u=me();if(!u)return location.hash='auth';
+app.innerHTML=`<section class="section"><h2>選題寫作</h2><p class="lead">依你的身分推薦；不限書評。送出後自動派一位累積型指導者（測試版模擬）。</p>
+<div class="grid">${topics.map(t=>`<button class="card" style="text-align:left" onclick="pickTopic('${t.id}')"><span class="tag">${t.cat}</span><h3>${t.title}</h3><p class="small">${t.guide}</p></button>`).join('')}</div>
+<form id="wf" class="card" style="margin-top:18px"><input type="hidden" name="topic" value="book">
+<label>題目分類<input id="topicLabel" value="書評" readonly></label><label>文章標題<input name="title" required placeholder="例如：《小王子》給我的判斷"></label>
+<label>我的判斷／主張<textarea name="judgment" required minlength="20" placeholder="先寫你自己的看法"></textarea></label>
+<label>證據／故事／筆記<textarea name="evidence" required minlength="30" placeholder="書中內容、生活例子或觀察"></textarea></label>
+<label>與我的連結<textarea name="connection" required minlength="20"></textarea></label>
+<label><input type="checkbox" name="public" style="width:auto"> 願意公開到書牆（未成年正式版需家長／學校同意）</label>
+<button class="btn">送出並派指導者</button><p id="msg"></p></form></section>`;
+$('#wf').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target),d=db(),topic=topics.find(t=>t.id===f.get('topic'));
+const work={id:Date.now(),email:u.email,author:u.name,cat:topic.cat,title:f.get('title'),judgment:f.get('judgment'),evidence:f.get('evidence'),connection:f.get('connection'),public:!!f.get('public'),coach:'累積型指導者（測試模擬）',status:'已派指導者，等待回饋',points:150,date:new Date().toISOString()};
+d.works.push(work);save(d);$('#msg').innerHTML=`<span class="notice ok" style="display:block">送出成功：已派給「${work.coach}」，獲得 150 分。品牌型大師只在里程碑點評。</span>`;nav()}}
+function pickTopic(id){const t=topics.find(x=>x.id===id);document.querySelector('[name=topic]').value=id;$('#topicLabel').value=t.cat;document.querySelector('[name=title]').placeholder=t.title;scrollTo({top:document.body.scrollHeight,behavior:'smooth'})}
+function dashboard(){const u=me();if(!u)return location.hash='auth';const p=points(u),lv=levelOf(p),next=levels.find(l=>l[2]>p),works=db().works.filter(w=>w.email===u.email);
+app.innerHTML=`<section class="section"><div class="card"><span class="tag">Lv${lv[0]} ${lv[1]}</span><h2>${esc(u.name)} 的累積</h2>
+<p><b style="font-size:34px">${p}</b> 經驗值・${works.length} 篇・${esc(u.role)}</p>
+${next?`<p>距離 Lv${next[0]} ${next[1]} 還差 ${next[2]-p} 分</p><div class="progress"><i style="width:${Math.min(100,p/next[2]*100)}%"></i></div>`:'<p>已達最高階。</p>'}
+<p><b>下一步任務：</b>${works.length?'查看指導者回饋，或再寫一篇跨領域作品。':'完成第一篇，解鎖你的學習軌跡。'}</p>
+<a class="btn" href="#write">寫作</a> <a class="btn ghost" href="#journey">看完整藍圖</a></div>
+<h2>我的文章</h2><div class="grid">${works.length?works.map(w=>`<div class="card"><span class="tag">${w.cat}</span><h3>${esc(w.title)}</h3><p>${esc(w.judgment)}</p><p class="small">指導者：${w.coach}<br>狀態：${w.status}・${w.points} 分・${w.public?'公開':'私有'}</p></div>`).join(''):'<div class="card">還沒有文章，第一篇等你來寫。</div>'}</div></section>`}
+function wall(){const works=db().works.filter(w=>w.public);app.innerHTML=`<section class="section"><h2>公開書牆</h2><p class="lead">新人公開作品與歷年範本並列；範本連結原文。</p><div class="grid">
+${works.map(w=>`<div class="card"><span class="tag">${w.cat}・測試版新作</span><h3>${esc(w.title)}</h3><p>${esc(w.judgment)}</p><p class="small">${esc(w.author)}・指導者 ${w.coach}</p></div>`).join('')}
+${samples.map(s=>`<a class="card" href="${s.url}" target="_blank" rel="noopener"><span class="tag">${s.cat}</span><h3>${s.title}</h3><p>${s.text}</p><p class="small">${s.author}</p><b>閱讀全文 →</b></a>`).join('')}</div></section>`}
+function rank(){const d=db(),rows=d.users.map(u=>({name:u.name,p:points(u),n:d.works.filter(w=>w.email===u.email).length})).sort((a,b)=>b.p-a.p);
+app.innerHTML=`<section class="section"><h2>👑 排行榜</h2><p class="lead">測試版只計算這台瀏覽器的新人資料；正式版含季度、學校與教練榜。</p>
+<table><tr><th>名次</th><th>作者</th><th>經驗值</th><th>篇數</th><th>等級</th></tr>
+${rows.length?rows.map((r,i)=>`<tr><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${esc(r.name)}</td><td>${r.p}</td><td>${r.n}</td><td>Lv${levelOf(r.p)[0]} ${levelOf(r.p)[1]}</td></tr>`).join(''):'<tr><td colspan="5">尚無新人資料，註冊寫第一篇就會上榜。</td></tr>'}</table></section>`}
+function about(){app.innerHTML=`<section class="section"><h2>認識樂寫</h2><p class="lead">有讀有寫，真人指導，累積成作者。公益學習核心免費。</p>
+<img class="heroimg" src="assets/hundred-home-group.jpg" alt="樂寫志工團隊">
+<h2>名人講師・品牌型大師</h2><div class="grid2">${masterCards()}</div>
+<h2>媒體與專欄</h2><div class="grid2">${mediaCards()}</div></section>`}
+function render(){nav();const r=(location.hash||'#home').slice(1);({home,journey,auth,write,me:dashboard,wall,rank,about}[r]||home)();scrollTo(0,0)}
+addEventListener('hashchange',render);render();
+</script></body></html>
