@@ -214,14 +214,6 @@ function journey(){const u=me(),p=u?points(u):0,lv=levelOf(p,u?workCount(u):0);a
 <div class="levels">${levels.map(l=>`<div class="card level ${p>=l[2]&&(u?workCount(u):0)>=l[4]?'done':''}"><span class="tag">Lv${l[0]}</span><h3>${l[1]}</h3><b>${l[2]} 分＋${l[4]} 篇</b><p>${l[3]}</p></div>`).join('')}</div>
 <p><a class="btn" href="${u?'#write':'#auth'}">下一步：寫第一篇</a></p></section>`}
 function auth(){app.innerHTML=`<section class="section"><div class="card"><h2>登入／註冊（雲端版）</h2><p class="lead">帳號與累積都在雲端，換裝置資料都在。學生累積學習歷程、成人企業讀書會與品牌出書、退休人士把人生故事寫成書。</p><p><a class="btn" href="https://35-194-167-201.sslip.io/register">新人註冊 →</a> <a class="btn alt" href="https://35-194-167-201.sslip.io/login">登入 →</a></p><p class="small">註冊前可先看<a href="https://35-194-167-201.sslip.io/security">安全與備份說明</a>。</p></div></section>`}
-$('#reg').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),d=db(),email=f.get('email').trim().toLowerCase();
-if(d.users.some(u=>u.email===email))return $('#msg').textContent='此 Email 已註冊，請直接登入。';
-const sa=salt();d.users.push({name:f.get('name').trim(),email,role:f.get('role'),school:(f.get('school')||'').trim(),grade:f.get('grade')||'',className:(f.get('className')||'').trim(),org:(f.get('org')||'').trim(),goal:f.get('goal')||'',salt:sa,pw:await hashPw(f.get('password'),sa),checkins:[],missionsDone:[]});if(!save(d))return;localStorage.setItem('lexie_beta_session',email);location.hash='home';render()};
-$('#login').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),d=db(),u=d.users.find(u=>u.email===f.get('email').trim().toLowerCase());let ok=false;
-if(u&&u.salt)ok=u.pw===await hashPw(f.get('password'),u.salt);else if(u&&u.pw===legacyHash(f.get('password'))){ok=true;u.salt=salt();u.pw=await hashPw(f.get('password'),u.salt);save(d)}
-if(!ok)return $('#msg').textContent='帳號或密碼不正確。';localStorage.setItem('lexie_beta_session',u.email);location.hash='home';render()};
-$('#reset').onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),d=db(),u=d.users.find(u=>u.email===f.get('email').trim().toLowerCase()&&u.name===f.get('name').trim());
-if(!u)return $('#msg').textContent='Email 與顯示名稱不符，無法重置。';u.salt=salt();u.pw=await hashPw(f.get('password'),u.salt);save(d);$('#msg').textContent='密碼已重設，請登入。'}}
 function write(editId){const u=me();if(!u)return location.hash='auth';const old=editId?db().works.find(w=>w.id===editId&&w.email===u.email):null;
 app.innerHTML=`<section class="section"><h2>${old?'編輯文章':'選題寫作'}</h2><p class="lead">依你的身分推薦；不限書評。送出後先保存在此裝置；雲端同步與指導者回饋已上線。每日寫作積分上限 300 分，相同內容不重複計分。</p>
 <div class="grid">${topics.map(t=>`<button class="card" style="text-align:left" onclick="pickTopic('${t.id}')"><span class="tag">${t.cat}</span><h3>${t.title}</h3><p class="small">${t.guide}</p></button>`).join('')}</div>
