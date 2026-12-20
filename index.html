@@ -68,8 +68,8 @@ body.senior nav a[href="#wall"],body.senior nav a[href="#rank"],body.senior nav 
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
 let lang=localStorage.getItem('lexie_beta_lang')||'zh';
-const T={zh:{student:'學生歷程',enterprise:'企業讀書會',senior:'退休出書',free:'自由寫作',wall:'公開書牆',rank:'排行榜',about:'認識樂寫',business:'商業合作',start:'開始學習',me:'我的累積',login:'登入',logout:'登出'},
-en:{student:'Students',enterprise:'Enterprise',senior:'Retiree Book',free:'Free Writing',wall:'Public Wall',rank:'Leaderboard',about:'About',business:'Business',start:'Start Learning',me:'My Progress',login:'Log in',logout:'Log out'}};
+const T={zh:{student:'學生歷程',enterprise:'企業讀書會',senior:'退休出書',free:'自由寫作',wall:'公開書牆',rank:'排行榜',about:'認識樂寫',business:'合作案例',start:'開始學習',me:'我的累積',login:'登入',logout:'登出'},
+en:{student:'Students',enterprise:'Enterprise',senior:'Retiree Book',free:'Free Writing',wall:'Public Wall',rank:'Leaderboard',about:'About',business:'Cases',start:'Start Learning',me:'My Progress',login:'Log in',logout:'Log out'}};
 const topics=[
 {id:'book',cat:'書評',title:'讀一本書，寫下你的判斷',guide:'一句話推薦 → 作者觀點 → 我的判斷與證據 → 推薦給誰'},
 {id:'life',cat:'生活',title:'一件小事，改變了我的想法',guide:'發生什麼 → 我原來怎麼想 → 現在怎麼看'},
@@ -103,7 +103,7 @@ student:{label:'學生・公益免費',icon:'🎓',main:['#pack-student','我的
  desc:'你的主線：學生歷程任務包 4 單元 12 篇，在網站寫、勾選進度，期末整理成學習歷程素材。',
  next:[['#pack-student','打開學生任務包'],['#write','選題寫一篇'],['#articles','文章總表']]},
 adult:{label:'成人・企業／專欄／出書',icon:'💼',main:['#pack-adult','企業讀書會'],cta:['#pack-adult','繼續累積'],
- desc:'成人都可以出書，也可以把累積變成機會：企業讀書會與專欄累積作者頁，走向接案、演講邀約、顧問媒合、Podcast 與出書。收入歸作者，樂寫提供舞台與媒合，不保證收入或邀約。',
+ desc:'成人都可以出書，也可以把累積變成機會：企業讀書會與專欄累積作者頁，走向接案、演講邀約、顧問媒合、Podcast 與出書。樂寫提供舞台與媒合，不保證收入或邀約。',
  next:[['#pack-adult','企業任務包'],['#write','寫專欄觀點'],['#pack-senior','出書（MD 下載上傳）']]},
 senior:{label:'退休・出書',icon:'📖',main:['#pack-senior','我的出書'],cta:['#pack-senior','下載任務包'],
  desc:'你的主線最簡單：下載 MD 任務包給個人 AI 語音訪談，完成上傳回來，一鍵生成書稿。網站不用久留。',
@@ -139,7 +139,7 @@ function home(){const u0=me();if(u0)return roleHome(u0);const en=lang==='en';app
 <section class="hero"><div><div class="eyebrow">樂寫公益學習網</div>
 <h1>${en?'Build <span class="o">your judgment</span>.<br>Let your voice carry.':'<span class="hline">AI 時代，</span><span class="hline">練出<span class="o">自己的判斷</span>，</span><span class="hline">讓表達更有力量！</span>'}</h1>
 <p class="lead">學生寫出能用的學習歷程，成人累積專欄與作者頁、走向接案演講與出書機會，退休把人生故事留給家人。選一本書、<span class="nb">挑一個題目</span>，一篇一篇累積成<span class="nb">你的成果。</span></p>
-<details class="what"><summary><b>樂寫公益學習網是什麼？</b></summary><p class="small">公益學習平台：核心學習免費，雲端同步與指導者回饋已上線，作品累積成你的作者分頁，進階可上公開書牆、投稿專欄、Podcast、出書；成人累積出作者品牌後，還有接案、演講邀約與顧問媒合的機會，收入歸作者。</p></details>
+<details class="what"><summary><b>樂寫公益學習網是什麼？</b></summary><p class="small">公益學習平台：核心學習免費，雲端同步與指導者回饋已上線，作品累積成你的作者分頁，進階可上公開書牆、投稿專欄、Podcast、出書；成人累積出作者品牌後，還有接案、演講邀約與顧問媒合的機會。</p></details>
 <div class="formula"><span>閱讀</span><b>+</b><span class="hl">筆記+思考</span><b>=</b><span class="res">寫作表達</span></div>
 <a class="btn" href="#auth">開始學習</a> <a class="btn ghost" href="#wall">先看公開書牆</a>
 <p class="small">登入雲端版累積，換裝置資料都在。</p></div>
@@ -186,7 +186,7 @@ ${adultMoneySection()}
 
 <section class="section"><h2>別的平台給你發表的地方，樂寫給你一條<span class="nb">有人陪</span>、<span class="nb">走得完的作者之路</span></h2>
 <p class="lead">看得見進度・可匯出備份・指導者回饋已上線。</p>
-<details class="what" style="max-width:none"><summary><b>與一般寫作平台的差別</b></summary><p class="small">指導者回饋（雲端版已上線）、完整學習軌跡與階梯、舊文章保留累積、公益偏鄉實績、作者身分出口（專欄／Podcast／出書／接案演講顧問媒合，收入歸作者）。</p></details>
+<details class="what" style="max-width:none"><summary><b>與一般寫作平台的差別</b></summary><p class="small">指導者回饋（雲端版已上線）、完整學習軌跡與階梯、舊文章保留累積、公益偏鄉實績、作者身分出口（專欄／Podcast／出書／接案演講顧問媒合）。</p></details>
 <p><a class="btn" href="#journey">看完整學習軌跡</a> <a class="btn ghost" href="#write">開始第一篇</a></p></section>
 
 <section class="section"><h2>書牆精選・大家一起寫</h2>
@@ -395,7 +395,7 @@ units:[['動機探索','為什麼選這個主題？跟你的興趣或未來有�
 ['閱讀思考','選一本書或一篇文章：作者的判斷是什麼？你同意嗎？證據在哪？',[['書評第一篇','用判斷＋證據寫一篇書評'],['不同觀點','找一個跟我不一樣的看法'],['連結生活','書裡的想法跟我的生活有什麼關係']]],
 ['行動實踐','把想法做成行動：做了什麼、遇到什麼困難、怎麼調整？',[['我的行動','我實際做了什麼'],['困難與調整','卡住的時候我怎麼改'],['成果證據','照片、作品或紀錄說明']]],
 ['反思成長','回頭看：我改變了什麼？下一步想往哪走？',[['學到的事','這段歷程教會我什麼'],['給學弟妹的話','如果重來一次我會怎麼做'],['下一步','下學期我想挑戰什麼']]]]},
-adult:{key:'adult',tag:'成人・企業讀書會・付費服務',title:'成人觀點任務包',mode:'site',lead:'在網站上累積職場觀點：共讀、連結工作、寫出判斷，整理成專欄與作者頁，走向接案、演講邀約、顧問媒合、Podcast 與出書；收入歸作者，不保證收入或邀約。',unit:'單元',
+adult:{key:'adult',tag:'成人・企業讀書會・付費服務',title:'成人觀點任務包',mode:'site',lead:'在網站上累積職場觀點：共讀、連結工作、寫出判斷，整理成專欄與作者頁，走向接案、演講邀約、顧問媒合、Podcast 與出書；不保證收入或邀約。',unit:'單元',
 units:[['共讀理解','這本書最重要的判斷是什麼？哪一句最打動你？',[['本書核心判斷','作者在主張什麼'],['最有感的一段','為什麼這段跟我有關'],['我不同意的地方','寫下你的質疑與理由']]],
 ['職場連結','書裡的想法放回工作：哪個情境可以用？結果如何？',[['工作情境','我遇過的真實情境'],['實際應用','我試了什麼方法'],['結果與修正','效果如何、下次怎麼改']]],
 ['觀點表達','把經驗寫成別人看得懂的觀點：主張、證據、建議。',[['我的主張','一句話說清我的判斷'],['證據與故事','用經驗支持主張'],['給團隊的建議','可執行的做法']]],
@@ -730,19 +730,18 @@ app.innerHTML=`<section class="section"><div class="eyebrow">自由寫作區・�
 </div></section>`}
 function groupEntryCards(){return `<div class="grid">
 <div class="card stage"><span class="tag">學生・公益免費</span><h3>🎓 學生歷程包</h3><p><b>流程：</b>選題寫作 → 任務包累積 → 整理學習歷程素材與作品集。</p><p class="small">在網站上寫，勾選進度，期末一鍵匯出。</p><p><a class="btn" href="#pack-student">學生任務包 →</a></p><a href="#plan-student"><b>看方案說明</b></a></div>
-<div class="card stage g"><span class="tag">企業・付費服務</span><h3>💼 企業讀書會</h3><p><b>流程：</b>試點共讀 → 成人任務包寫觀點 → 教練回饋 → 成果報告。</p><p class="small">累積專欄與作者頁，走向接案、演講、顧問媒合；收入歸作者。費用私下討論，支持學生公益。</p><p><a class="btn" href="#pack-adult">成人任務包 →</a></p><a href="#plan-enterprise"><b>看方案說明</b></a></div>
+<div class="card stage g"><span class="tag">企業・付費服務</span><h3>💼 企業讀書會</h3><p><b>流程：</b>試點共讀 → 成人任務包寫觀點 → 教練回饋 → 成果報告。</p><p class="small">累積專欄與作者頁，走向接案、演講、顧問媒合。費用私下討論，支持學生公益。</p><p><a class="btn" href="#pack-adult">成人任務包 →</a></p><a href="#plan-enterprise"><b>看方案說明</b></a></div>
 <div class="card stage n"><span class="tag">退休・付費服務</span><h3>📖 退休出書</h3><p><b>流程：</b>下載 MD 任務包 → 個人 AI 語音訪談 → 上傳回來 → 一鍵生成書稿。</p><p class="small">長輩網站停留最短，家人幫三分鐘。</p><p><a class="btn" href="#pack-senior">退休任務包 →</a></p><a href="#plan-retire"><b>看方案說明</b></a></div>
 </div>`}
 
 function adultMoneySection(ctx){const primary=ctx==='enterprise'?'<a class="btn" href="#apply-adult">申請成人／企業方案 →</a>':'<a class="btn" href="#plan-enterprise">看成人／企業方案 →</a>';const secondary=ctx==='pack'?'<a class="btn ghost" href="#apply-adult">申請開通成人任務包 →</a>':'<a class="btn ghost" href="#pack-adult">成人觀點任務包 →</a>';return `<section class="section"><div class="eyebrow">成人誘因・商業變現路徑</div>
 <h2>成人寫作，不只累積，也能走向接案與演講</h2>
-<p class="lead">像創作者一樣，先累積可被看見的作品與作者頁，再把專業變成機會。樂寫提供舞台、編輯陪伴與媒合入口；<b>收入歸作者</b>，不保證收入、邀約、刊登或出版結果。</p>
+<p class="lead">像創作者一樣，先累積可被看見的作品與作者頁，再把專業變成機會。樂寫提供舞台、編輯陪伴與媒合入口；不保證收入、邀約、刊登或出版結果。</p>
 <div class="grid">
 <div class="card stage g"><span class="tag">1・累積</span><h3>專欄＋作者頁</h3><p>成人任務包 12 篇起步，持續寫職場觀點與書評；Lv4（4,000 分＋25 篇）累積成公開作者頁與專欄候選作品。</p></div>
 <div class="card stage g"><span class="tag">2・被看見</span><h3>專欄・Podcast・出書</h3><p>公開書牆、樂寫 cowrite30 專欄投稿、Podcast 邀請資格、出書優先審，讓專業被讀者、企業與邀約單位看見。</p></div>
 <div class="card stage g"><span class="tag">3・變成機會</span><h3>接案・演講・顧問媒合</h3><p>累積到可信任的作者品牌後，可媒合接案、演講邀約、顧問諮詢、課程與企業讀書會帶領等機會，逐步發展成第二專業甚至職業。</p></div>
 </div>
-<p class="notice" style="margin-top:18px"><b>收入與權利說清楚：</b>接案、演講、顧問等收入歸作者本人；著作權歸作者。樂寫的角色是提供累積流程、公開舞台與媒合／編輯協助，媒合與服務方式私下確認。機會取決於作品品質、專業領域與市場需求，不保證一定有收入或邀約。</p>
 <p>${primary} ${secondary}</p></section>`}
 
 function freeEntryCard(){return `<div class="card" style="margin-top:16px"><span class="tag">自由寫作區・公益共用</span>
@@ -752,7 +751,7 @@ function freeEntryCard(){return `<div class="card" style="margin-top:16px"><span
 
 const plansData=[
 {id:'plan-student',tag:'公益免費・學生',title:'學生歷程包',desc:'把閱讀反思累積成學習歷程檔案可用素材與個人作品集，期末不用從零回想。'},
-{id:'plan-enterprise',tag:'付費服務・企業',title:'企業讀書會',desc:'用讀書會寫作提升員工參與，累積專欄與作者頁，走向接案、演講邀約、顧問媒合、Podcast 與出書；收入歸作者，也留下 ESG 與人才培育紀錄。'},
+{id:'plan-enterprise',tag:'付費服務・企業',title:'企業讀書會',desc:'用讀書會寫作提升員工參與，累積專欄與作者頁，走向接案、演講邀約、顧問媒合、Podcast 與出書；也留下 ESG 與人才培育紀錄。'},
 {id:'plan-retire',tag:'付費服務・退休',title:'退休出書',desc:'訪談整理人生故事，編輯成書留給家人；大字、少步驟，家人可代操作。'}];
 function planCards(){return plansData.map((x,i)=>`<div class="card stage ${i===1?'g':i===2?'n':''}"><span class="tag">${x.tag}</span><h3>${x.title}</h3><p>${x.desc}</p><p class="small">${x.id==='plan-student'?'公益免費，學生學習不收費':'付費服務，費用私下討論，支持學生公益'}</p><a href="#${x.id}"><b>看${x.title}方案 →</b></a></div>`).join('')}
 function planCTA(subject){return `<section class="section"><div class="card"><h2>先聊聊你的需求</h2><p class="lead">告訴我們人數、目標與希望的時間，我們先了解需求，再說明進行方式與費用，確認後才開始。</p><div class="ctaRow"><a class="btn" href="https://line.me/R/ti/p/@765ekqvw" target="_blank" rel="noopener">LINE 官方帳號 @765ekqvw 諮詢</a><a class="btn ghost" href="mailto:rick.wind30@gmail.com?subject=${encodeURIComponent(subject)}">Email：rick.wind30@gmail.com</a></div><p class="small">LINE：瘋城×樂寫｜公益行動平臺（@765ekqvw）。也可由家人、老師或企業窗口代為聯絡。</p></div></section>`}
@@ -773,10 +772,10 @@ honest:'誠實說明：我們提供寫作陪伴、回饋與整理協助，不保
 extra:'<p><a class="btn" href="#pack-student">打開學生歷程任務包 →</a> <a class="btn ghost" href="#write">先免費選題寫第一篇 →</a></p>'},
 enterprise:{tag:'群組方案・企業・團隊',title:'企業讀書會',subject:'企業讀書會諮詢',
 lead:'把讀書會從「讀過」變成「寫得出來、看得見、接得到機會」：成人累積專欄與作者頁，企業得到參與紀錄與公開素材，作者走向接案、演講邀約、顧問媒合、Podcast 與出書。',
-outcomes:[['員工參與率看得見','參與人數、完成篇數與參與率整理成紀錄，讓推動成效有依據追蹤。'],['公開專欄素材','經作者與企業同意的文章，可整理成公開專欄素材，展現團隊觀點。'],['ESG 與人才培育紀錄','閱讀、寫作與終身學習的推動過程，留下可供 ESG 與人才培育敘事使用的紀錄素材。'],['商業變現機會','專欄與作者頁累積成可信任的專業品牌後，可媒合接案、演講邀約、顧問諮詢、課程與企業讀書會帶領；收入歸作者，樂寫提供舞台與媒合。']],
+outcomes:[['員工參與率看得見','參與人數、完成篇數與參與率整理成紀錄，讓推動成效有依據追蹤。'],['公開專欄素材','經作者與企業同意的文章，可整理成公開專欄素材，展現團隊觀點。'],['ESG 與人才培育紀錄','閱讀、寫作與終身學習的推動過程，留下可供 ESG 與人才培育敘事使用的紀錄素材。'],['商業變現機會','專欄與作者頁累積成可信任的專業品牌後，可媒合接案、演講邀約、顧問諮詢、課程與企業讀書會帶領；樂寫提供舞台與媒合。']],
 steps:[['試點','先用一個部門或小組試點，確認書單、節奏與參與方式。'],['讀書會寫作','共讀後每人寫下判斷與工作連結，不只心得摘要。'],['教練回饋','教練回饋觀點與表達，協助修改成可分享的文章。'],['成果報告','彙整參與率、篇數、精選文章與下一步建議，交付成果報告。'],['走向機會','精選專欄進作者頁與公開舞台，累積 Podcast、出書與接案／演講／顧問媒合資格。']],
 fit:'適合想推動閱讀文化、領導力表達或跨部門交流的企業與團隊；可從試點開始，再擴大到全公司。',
-honest:'誠實說明：我們提供流程、教練回饋、成果整理、公開舞台與媒合入口，不保證特定員工參與率、收入、接案、演講邀約、媒體刊登、出版或 ESG 評級／查證結果；公開專欄需作者與企業同意並經審核。接案／演講／顧問收入歸作者，著作權歸作者，媒合與服務方式私下確認。',
+honest:'誠實說明：我們提供流程、教練回饋、成果整理、公開舞台與媒合入口，不保證特定員工參與率、收入、接案、演講邀約、媒體刊登、出版或 ESG 評級／查證結果；公開專欄需作者與企業同意並經審核。著作權歸作者，媒合與服務方式私下確認。',
 extra:'<p><a class="btn" href="#pack-adult">打開成人觀點任務包 →</a> <a class="btn ghost" href="#about">先認識樂寫的實績與媒體專欄 →</a></p>',monetize:true},
 retire:{tag:'群組方案・退休・長輩與家人',title:'退休出書',subject:'退休出書方案諮詢',
 lead:'不用學電腦，也不用寫得漂亮。慢慢說，我們陪長輩把人生故事整理、編輯，成書留給家人。',
