@@ -68,8 +68,8 @@ body.senior nav a[href="#wall"],body.senior nav a[href="#rank"],body.senior nav 
 <script>
 const $=s=>document.querySelector(s), app=$('#app');
 let lang=localStorage.getItem('lexie_beta_lang')||'zh';
-const T={zh:{student:'學生歷程',enterprise:'企業讀書會',senior:'退休出書',free:'自由寫作',wall:'公開書牆',rank:'排行榜',about:'認識樂寫',start:'開始學習',me:'我的累積',login:'登入',logout:'登出'},
-en:{student:'Students',enterprise:'Enterprise',senior:'Retiree Book',free:'Free Writing',wall:'Public Wall',rank:'Leaderboard',about:'About',start:'Start Learning',me:'My Progress',login:'Log in',logout:'Log out'}};
+const T={zh:{student:'學生歷程',enterprise:'企業讀書會',senior:'退休出書',free:'自由寫作',wall:'公開書牆',rank:'排行榜',about:'認識樂寫',business:'商業合作',start:'開始學習',me:'我的累積',login:'登入',logout:'登出'},
+en:{student:'Students',enterprise:'Enterprise',senior:'Retiree Book',free:'Free Writing',wall:'Public Wall',rank:'Leaderboard',about:'About',business:'Business',start:'Start Learning',me:'My Progress',login:'Log in',logout:'Log out'}};
 const topics=[
 {id:'book',cat:'書評',title:'讀一本書，寫下你的判斷',guide:'一句話推薦 → 作者觀點 → 我的判斷與證據 → 推薦給誰'},
 {id:'life',cat:'生活',title:'一件小事，改變了我的想法',guide:'發生什麼 → 我原來怎麼想 → 現在怎麼看'},
@@ -116,7 +116,7 @@ free:{label:'自由寫作者',icon:'✍️',main:['#free','自由寫作'],cta:['
  next:[['#write','寫書評'],['#daily','每日一小步'],['#missions','趣味任務包']]}};
 function nav(){const u=me(),t=T[lang];$('#langBtn').textContent=lang==='zh'?'EN':'中文';
 const sb=$('#seniorBtn');if(sb)sb.style.display=(!u||roleKey(u)==='adult')?'':'none';
-if(!u){$('#nav').innerHTML=`<a href="#plan-student">${t.student}</a><a href="#plan-enterprise">${t.enterprise}</a><a href="#pack-senior">${t.senior}</a><a href="#free">${t.free}</a><a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a><a href="#about">${t.about}</a><a href="#auth">${t.login}</a><a class="cta" href="#auth">${t.start}</a>`;return}
+if(!u){$('#nav').innerHTML=`<a href="#plan-student">${t.student}</a><a href="#plan-enterprise">${t.enterprise}</a><a href="#pack-senior">${t.senior}</a><a href="#free">${t.free}</a><a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a><a href="#about">${t.about}</a><a href="https://35-194-167-201.sslip.io/paid">${t.business}</a><a href="#auth">${t.login}</a><a class="cta" href="#auth">${t.start}</a>`;return}
 const k=roleKey(u),c=ROLE_CFG[k];
 const shared=k==='adult'?`<a href="#pack-senior">出書</a><a href="#free">${t.free}</a><a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a>`:k==='senior'?`<a href="#free">${t.free}</a>`:k==='free'?`<a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a>`:`<a href="#free">${t.free}</a><a href="#wall">${t.wall}</a><a href="#rank">${t.rank}</a>`;
 $('#nav').innerHTML=`<a href="${c.main[0]}"><b>${c.main[1]}</b></a>${shared}<a href="#me">${t.me}</a><button onclick="logout()">${t.logout}</button><a class="cta" href="${c.cta[0]}">${c.cta[1]}</a>`}
